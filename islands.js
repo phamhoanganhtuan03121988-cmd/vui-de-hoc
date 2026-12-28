@@ -123,6 +123,204 @@ function journal(back){
  })
  speakTrip([finds[34]])
 }
+const activities=[[0,1],[2,3],[4],[5],[6],[7],[9],[10]]
+const titles=['🎣 Câu cá','🏖️ Xây lâu đài','🍄 Hái nấm','🦋 Bắt bướm','🐝 Tìm mật','🌬️ Chong chóng','🦆 Vịt về nhà','🍎 Hứng táo','','🌟 Nối sao','🌈 Tô cầu vồng']
+function playground(i,k){
+ const lines=Object.keys(window.gameWords)
+ shell(titles[k],'<div id="yard"></div><div id="gamebar"><button id="tell"></button><button id="again">↻</button></div>',()=>land(i))
+ landscape(i,'games')
+ const board=$('yard'),tell=$('tell'),low=matchMedia('(prefers-reduced-motion:reduce)').matches
+ let done=false,count=0,active=null,move,up,down,guide
+ const place=(a,x,y)=>{a.x=x;a.y=y;a.style.left=x+'%';a.style.top=y+'%';return a}
+ function toy(art,x,y,sz=20,cls=''){
+  const a=document.createElement('div')
+  a.className='playtoy '+cls
+  a.innerHTML=typeof art==='number'?tokenArt(art):art
+  a.style.setProperty('--size',sz)
+  board.append(a)
+  return place(a,x,y)
+ }
+ function point(x,y){
+  const b=board.getBoundingClientRect()
+  return [100*(x-b.left)/b.width,100*(y-b.top)/b.height].map(v=>Math.min(98,Math.max(2,v)))
+ }
+ function near(a,x,y){
+  const b=a.getBoundingClientRect(),r=board.getBoundingClientRect()
+  return Math.hypot((x-a.x)*r.width/100,(y-a.y)*r.height/100)<Math.max(42,b.width*.84)
+ }
+ function hint(a,b){
+  guide?.remove()
+  guide=toy('👆',a.x,a.y,11,'tutorial')
+  if(!low)guide.animate([{opacity:0},{opacity:1,offset:.15},{left:b.x+'%',top:b.y+'%',opacity:1,offset:.8},{left:b.x+'%',top:b.y+'%',opacity:0}],{duration:2200,iterations:Infinity})
+ }
+ function say(n){
+  tell.textContent='🔊 '+lines[n]
+  tell.onclick=()=>speakTrip([lines[n]])
+  tell.click()
+ }
+ function score(a,total){
+  burst(a)
+  if(++count<total)return false
+  done=true;guide?.remove()
+  progress.games??={};progress.games[k]=true;saveTrip()
+  say(11)
+  $('again').textContent='↻ Chơi lại'
+  const next=activities[i].find(t=>t>k)??activities[(i+1)%8][0]
+  const go=document.createElement('button')
+  go.id='nextToy';go.textContent=titles[next]+' ›'
+  go.onclick=()=>playground(activities.findIndex(list=>list.includes(next)),next)
+  $('gamebar').append(go)
+  return true
+ }
+ $('again').onclick=()=>playground(i,k)
+ board.onpointerdown=e=>{
+  if(done||active!==null)return
+  e.preventDefault()
+  board.setPointerCapture(e.pointerId);active=e.pointerId
+  down?.(...point(e.clientX,e.clientY))
+ }
+ board.onpointermove=e=>{if(!done&&active===e.pointerId)move?.(...point(e.clientX,e.clientY))}
+ board.onlostpointercapture=board.onpointercancel=board.onpointerup=e=>{
+  if(active!==e.pointerId)return
+  active=null
+  if(!done)up?.(...point(e.clientX,e.clientY))
+ }
+ say(k)
+ if([0,3,4,6].includes(k)){
+  const fish=k===0,duck=k===6
+  if(fish)board.classList.add('sea')
+  const spots=duck?[[73,76],[32,53],[68,31],[34,12]]:[[20,fish?62:29],[50,fish?84:59],[80,fish?53:23]]
+  const targets=spots.map(([x,y],j)=>{
+   const a=toy(fish?17:duck?(j===3?16:18):k===3?8:10,x,y,duck&&j===3?27:21,'floating')
+   if(!duck)a.firstChild.style.filter='hue-rotate('+j*65+'deg)'
+   if(!low&&(fish||k===3))a.animate([{transform:'translate(-20%,10%)'},{transform:'translate(20%,-10%)'}],{duration:2000+j*300,direction:'alternate',iterations:Infinity})
+   return a
+  })
+  const net='<svg viewBox="0 0 100 100"><path d="M44 48L88 94" stroke="#89491f" stroke-width="10" stroke-linecap="round"/><circle cx="41" cy="41" r="34" fill="#deffff99" stroke="#ff687c" stroke-width="7"/><path d="M15 30H67M9 47H73M24 63H58M25 13V69M42 7V74M58 13V69" stroke="white" stroke-width="2"/></svg>'
+  const tool=toy(fish?'<div class="bobber"></div>':duck?16:k===3?net:9,duck?16:50,fish?19:85,fish?14:23,'handtoy')
+  let hooked
+  function show(){if(duck)targets[0].classList.add('glowtoy');hint(tool,targets[0])}
+  show()
+  down=move=(x,y)=>{
+   place(tool,x,y)
+   if(hooked){
+    place(hooked,x,y+6)
+    if(y>34)return
+    hooked.classList.add('caught');place(hooked,17+count*32,13);hooked=null
+    if(!score(tool,3))show()
+    return
+   }
+   const t=targets.find((a,j)=>(!duck||j===0)&&near(a,x,y))
+   if(!t)return
+   targets.splice(targets.indexOf(t),1)
+   t.getAnimations().forEach(m=>m.cancel())
+   if(fish){hooked=t;burst(t);hint(tool,{x,y:15});return}
+   t.classList.remove('glowtoy')
+   if(k===3){place(t,18+count*32,12);t.classList.add('caught')}
+   else if(!duck)t.innerHTML='🌻'
+   else if(!targets.length)place(tool,54,17)
+   if(!score(t,duck?4:3))show()
+  }
+ }else if(k===1||k===2){
+  const sand=k===1
+  const tower='<svg viewBox="0 0 100 100"><path d="M50 31V2L85 12L50 22" fill="#ff5362" stroke="#b04f33" stroke-width="3"/><path d="M10 96L16 51H9V30H24V40H41V30H59V40H76V30H91V51H84L90 96Z" fill="#ffcf74" stroke="#b97133" stroke-width="4"/><path d="M36 96V77A14 14 0 0 1 64 77V96" fill="#a45a38"/><path d="M15 54H85" stroke="#fff2b7" stroke-width="6"/></svg>'
+  const basket=sand?null:toy('🧺',50,81,31)
+  const slots=[23,50,77].map((x,j)=>sand?toy(tower,x,j===1?31:36,j===1?36:28,'slottoy'):basket)
+  const parts=[17,50,83].map((x,j)=>toy(sand?tower:5,x,sand?78:42+j%2*12,25))
+  let held,home
+  hint(parts[0],slots[0])
+  down=(x,y)=>{
+   held=parts.find(a=>near(a,x,y))
+   if(held){home=[held.x,held.y];held.classList.add('handtoy');guide.remove()}
+  }
+  move=(x,y)=>{if(held)place(held,x,y)}
+  up=(x,y)=>{
+   if(!held)return
+   held.classList.remove('handtoy')
+   const target=slots.find(a=>near(a,x,y))
+   if(target){
+    slots.splice(slots.indexOf(target),1);parts.splice(parts.indexOf(held),1)
+    if(sand){target.classList.remove('slottoy');held.remove()}
+    else{place(held,39+count*11,73-count%2*5);held.style.setProperty('--size',14)}
+    score(target,3)
+   }else place(held,...home)
+   held=null
+   if(parts.length)hint(parts[0],slots[0])
+  }
+ }else if(k===5){
+  toy('<div style="background:#bb7336;width:8%;height:100%;border-radius:20px"></div>',50,73,48)
+  const wheel=toy('<svg viewBox="0 0 100 100">'+['#ff6175','#ffa923','#19d8ba','#7780ff'].map((c,j)=>'<path transform="rotate('+j*90+' 50 50)" d="M50 50Q6 12 50 2L92 8Q62 8 50 50" fill="'+c+'" stroke="white" stroke-width="2"/>').join('')+'<circle cx="50" cy="50" r="7" fill="#ffdc56" stroke="white" stroke-width="3"/></svg>',50,46,76)
+  let angle,total=0,turn=0
+  hint({x:22,y:46},{x:50,y:21})
+  down=(x,y)=>angle=Math.atan2(y-46,x-50)
+  move=(x,y)=>{
+   const next=Math.atan2(y-46,x-50),delta=Math.atan2(Math.sin(next-angle),Math.cos(next-angle))
+   angle=next;turn+=delta;total+=Math.abs(delta)
+   wheel.style.rotate=turn+'rad'
+   if(total>(count+1)*Math.PI){
+    toy(14,17+count*33,12,17)
+    if(score(wheel,3)&&!low)wheel.animate([{rotate:turn+'rad'},{rotate:(turn+15)+'rad'}],{duration:3300,easing:'ease-out'})
+   }
+  }
+ }else if(k===7){
+  const tree=toy('🌳',50,32,57),basket=toy(22,50,86,26)
+  const apples=[28,71,49].map((x,j)=>toy('🍎',x,21+j*7,14))
+  let prev,shake=0,fall=false
+  hint({x:27,y:32},{x:72,y:32})
+  function drop(){
+   const a=apples[count]
+   hint(basket,{x:a.x,y:86})
+   let start
+   function tick(now){
+    if(!board.isConnected||!D.open||done)return
+    start??=now
+    place(a,a.x,Math.min(81,32+(now-start)/55))
+    if(a.y>=77&&Math.abs(a.x-basket.x)<16){
+     a.remove();if(!score(basket,3))drop()
+    }else requestAnimationFrame(tick)
+   }
+   requestAnimationFrame(tick)
+  }
+  down=x=>{prev=x;if(fall)place(basket,x,86)}
+  move=x=>{
+   if(fall)return place(basket,x,86)
+   shake+=Math.abs(x-prev);prev=x
+   tree.style.rotate=(x-50)/3+'deg'
+   if(shake>90){tree.style.rotate='0deg';fall=true;say(8);drop()}
+  }
+ }else{
+  const stars=k===9
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none')
+  board.append(svg)
+  const colors=stars?['#ffe674']:['#ff6180','#ffbd37','#43d5ab','#798aff']
+  let dots,j
+  function row(){
+   j=0
+   const coords=stars?[[13,65],[35,38],[50,73],[66,32],[87,52]]:range(0,7).map(n=>[12+n*76/6,72-(55-count*11)*Math.sin(n*Math.PI/6)])
+   dots=coords.map(([x,y])=>toy(stars?'⭐':'',x,y,stars?15:8,'stardot'))
+   dots[0].classList.add('glowtoy')
+   hint(dots[0],dots[1])
+  }
+  row()
+  down=move=(x,y)=>{
+   const a=dots[j]
+   if(!near(a,x,y))return
+   if(j){
+    const p=dots[j-1]
+    svg.insertAdjacentHTML('beforeend','<line x1="'+p.x+'" y1="'+p.y+'" x2="'+a.x+'" y2="'+a.y+'" stroke="'+colors[count]+'" stroke-width="'+(stars?1:4)+'" stroke-linecap="round"/>')
+   }
+   a.classList.remove('glowtoy')
+   if(!stars)a.style.opacity=0
+   else burst(a)
+   if(++j===dots.length){
+    if(!score(a,colors.length)){dots.forEach(d=>d.remove());row()}
+   }else{
+    dots[j].classList.add('glowtoy');hint(a,dots[j])
+   }
+  }
+ }
+}
 function land(i){
  let n=Math.floor(progress.last/10)===i&&stars(progress.last)<4?progress.last:range(i*10,10).find(x=>stars(x)<4)
  const positions=[[10,27],[30,14],[50,26],[70,14],[90,27],[90,74],[70,87],[50,74],[30,87],[10,74]]
@@ -133,6 +331,15 @@ function land(i){
  const cast=range(i*4,4).map((id,j)=>'<button class="friend" data-find="'+id+'" aria-label="'+finds[id]+'" style="left:'+[14,39,64,86][j]+'%;top:'+[[74,86,47,80],[69,78,39,62],[44,63,77,56],[75,55,30,76],[78,59,72,83],[71,81,62,73],[52,36,69,54],[70,46,28,74]][i][j]+'%">'+tokenArt(id)+'</button>').join('')
  shell(Q[44+i]+' · '+countIsland(i)+'/10 ⭐','<div class="habitat">'+cast+'<output id="tagline" aria-live="polite"></output></div><div class="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+positions.map(p=>p.join(',')).join(' ')+'"/></svg>'+dots+'</div><div class="expedition"><button id="shelf">🎒 '+foundCount()+'/32</button><button class="sail" id="sail">▶ '+(n==null?'Chơi lại':'Chặng '+(n%10+1))+'</button><button id="tour" aria-label="Tìm theo tiếng gọi">🔎</button></div>',atlas)
  landscape(i,'land')
+ const list=document.createElement('div')
+ list.className='toylist'
+ for(const k of activities[i]){
+  const b=document.createElement('button')
+  b.textContent=titles[k]+(progress.games?.[k]?' ✓':'')
+  b.onclick=()=>playground(i,k)
+  list.append(b)
+ }
+ D.append(list)
  const friends=[...D.querySelectorAll('[data-find]')]
  let hunt=[]
  function nameIt(){
@@ -273,4 +480,6 @@ window.openIslands=()=>{D.showModal();atlas()}
 window.tripCount=totalStars
 if($('journeyBtn'))$('journeyBtn').textContent='🗺️ Hành trình · '+totalStars()+'/80'
 })()
+
+
 

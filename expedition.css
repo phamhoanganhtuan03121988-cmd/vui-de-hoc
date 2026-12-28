@@ -110,3 +110,28 @@
 @media(max-height:610px){#trip .trailPal{display:none}}
 @media(max-height:480px){#trip .habitat{inset:13% 1% 48%}#trip #tagline{top:0;padding:3px 8px}#trip #tagline .trinket{width:26px}}
 @media(prefers-reduced-motion:reduce){#trip .trailPal.happy{animation:none}}
+#trip .toylist{position:absolute;top:47%;left:0;right:0;display:flex;justify-content:center;gap:6px}
+#trip .toylist button,#trip #nextToy{background:linear-gradient(#fff598,#ffbd43);box-shadow:0 4px #ca712a,0 7px 10px #54311c42;border:2px solid white;font-size:clamp(13px,2.2vmin,19px);padding:9px}
+#trip[data-view=games]{height:min(94dvh,760px);display:flex;flex-direction:column;overflow:hidden}
+#trip:not([open]){display:none}
+#yard{position:relative;flex:1;container-type:size;touch-action:none;user-select:none;cursor:grab;border-radius:28px;margin:9px 0;background:#fff6df20;overflow:hidden}
+#yard.sea{background:linear-gradient(transparent 33%,#54ddf5ac 36%,#0988cdee)}
+#yard>svg{position:absolute;inset:0;width:100%;height:100%}
+.playtoy{--unit:min(1cqw,1cqh);width:calc(var(--size)*var(--unit));aspect-ratio:1;position:absolute;translate:-50% -50%;pointer-events:none;display:grid;place-items:center;font-size:calc(var(--size)*var(--unit)*.82);line-height:1;filter:drop-shadow(0 3px 3px #39435554)}
+.playtoy svg,.playtoy .trinket{width:100%;height:100%}
+.playtoy .trinket{animation:none}
+.playtoy.floating .trinket{animation:floaty 3s infinite alternate}
+.handtoy{z-index:3;filter:drop-shadow(0 0 5px white)}
+.tutorial{z-index:5;margin-top:4%;filter:drop-shadow(0 0 4px white)}
+.bobber{height:100%;width:68%;background:linear-gradient(#ff4949 40%,white 40% 63%,#ff4949 63%);border:3px solid white;border-radius:55%}
+.bobber:before{content:'';position:absolute;bottom:95%;height:100cqh;width:3px;background:white;left:50%}
+.slottoy{opacity:.65;filter:brightness(2);outline:3px dashed white;border-radius:26%}
+.glowtoy{box-shadow:0 0 0 5px white,0 0 26px 13px #ffe564;background:#ffdd60aa;border-radius:50%}
+.stardot{border:2px dashed white;border-radius:50%;background:#fffcdd88}
+.caught{transition:top .5s,left .5s;scale:.68}
+#gamebar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+#trip #gamebar button{font-size:clamp(14px,2.3vmin,20px);padding:9px}
+#trip #tell{max-width:79%}
+@media(max-height:520px){#trip .toylist{top:44%}#trip .toylist button{padding:5px}#trip #gamebar button{padding:5px;font-size:13px}#yard{margin:3px 0}}
+@media(prefers-reduced-motion:reduce){.playtoy .trinket{animation:none!important}}
+
