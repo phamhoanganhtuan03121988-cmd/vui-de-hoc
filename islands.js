@@ -62,7 +62,7 @@ function task(index){
  if(k<36||k>40)cards=mix(cards)
  return {k,a,cards,goal,sample,mode,basket,vertical}
 }
-function halt(){serial++;clearTimeout(clock);stop();drag?.remove();drag=null}
+function halt(){quietClinic();serial++;clearTimeout(clock);stop();drag?.remove();drag=null}
 function later(cb,ms){const t=serial;clock=setTimeout(()=>{if(t===serial&&D.open)cb()},ms)}
 function speakTrip(lines,cb){
  stop()
@@ -143,6 +143,54 @@ function lobby(r){
  })
  speakTrip([voice[r]])
 }
+let pulseBus
+function quietClinic(){if(pulseBus){pulseBus.disconnect();pulseBus=null}}
+function clinicSound(heart){
+ quietClinic()
+ if(muted||!window.AudioContext)return
+ try{
+  ctx??=new AudioContext()
+  ctx.resume().catch(()=>{})
+  const bus=pulseBus=ctx.createGain()
+  bus.connect(ctx.destination)
+  function note(delay,freq,end,length,vol){
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+delay
+   osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(end,t+length)
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(vol,t+.014);gain.gain.exponentialRampToValueAtTime(.0001,t+length)
+   osc.connect(gain);gain.connect(bus);osc.start(t);osc.stop(t+length+.01)
+  }
+  if(heart)for(const t of [0,.78,1.56]){
+   note(t,155,63,.24,.28);note(t,310,128,.12,.052)
+   note(t+.21,180,84,.18,.21);note(t+.21,360,160,.105,.04)
+  }
+  else note(1.22,880,880,.16,.045)
+ }catch{quietClinic()}
+}
+function plush(n){
+ const fur=['#bc794e','#fff9ed','#ffbb65','#f8d696','#fffbf2','#ff973f','#ebb57f','#a6bad1','#ec783b','#ffacb6'][n]
+ const dark='#543b47',ear=[4,7].includes(n)?(n===4?dark:'#879bb6'):fur
+ const side=sign=>'<g transform="translate(50 0) scale('+sign+' 1)">'+(
+ n===1?'<ellipse cx="19" cy="26" rx="11" ry="25" fill="'+fur+'"/><ellipse cx="19" cy="24" rx="5" ry="16" fill="#ffb1bb" stroke="none"/>':
+ [2,8,9].includes(n)?'<path d="M8 36Q35 3 37 21L39 50Z" fill="'+fur+'"/><path d="M20 34L33 22L35 39Z" stroke="none" fill="#ffb0ae"/>':
+ n===3?'<path d="M17 30Q48 16 48 62Q42 85 28 68Z" fill="#976045"/>':
+ '<circle cx="30" cy="34" r="'+(n===7?18:13)+'" fill="'+ear+'"/><circle cx="30" cy="34" r="8" fill="#ffb7ad" stroke="none"/>')+'</g>'
+ const cheek=s=>'<g transform="translate(50 0) scale('+s+' 1)">'+
+ (n===4||n===3&&s===1?'<ellipse cx="17" cy="55" rx="12" ry="14" fill="#634b53"/>':'')+
+ ([5,2].includes(n)?'<path d="M38 50L28 48L38 44M38 60L31 56L39 55" fill="#995238"/>':'')+
+ ([6,8].includes(n)?'<path d="M0 81Q18 56 37 61Q38 79 0 85Z" fill="#fff6e2"/>':'')+
+ '<ellipse cx="25" cy="65" rx="7" ry="4" fill="#ff868c" opacity=".68"/>'+
+ '<g class="openEye"><ellipse cx="16" cy="55" rx="5.6" ry="7.1" fill="#392c40" stroke="white" stroke-width=".8"/><circle cx="14" cy="52" r="2" fill="white"/></g>'+
+ '<path class="brow" d="M10 42Q15 47 22 46" fill="none" stroke="'+dark+'" stroke-width="2.5"/>'+
+ '<path class="closedEye" d="M10 56Q16 49 22 56" stroke="'+dark+'" stroke-width="3" fill="none"/></g>'
+ return '<svg viewBox="0 0 100 100" aria-hidden="true" stroke-linecap="round"><g stroke="#754937" stroke-width="1.6">'+side(1)+side(-1)+
+ '<path d="M11 58C11 9 89 9 89 58C92 98 8 98 11 58Z" fill="'+fur+'"/></g>'+
+ '<path d="M18 45Q26 25 50 26" fill="none" stroke="#fff" opacity=".4" stroke-width="4"/>'+
+ cheek(1)+cheek(-1)+
+ (n===9?'<ellipse cx="50" cy="62" rx="10" ry="6" fill="#ef738e"/><path d="M46 61v2M54 61v2" stroke="#974057" stroke-width="3"/>':
+ '<path d="M45 60Q50 57 55 60Q55 64 50 65Q45 64 45 60" fill="'+dark+'"/>')+
+ '<path class="ouch" d="M44 75Q50 68 56 75" stroke="'+dark+'" stroke-width="2.5" fill="none"/><ellipse class="ooh" cx="50" cy="73" rx="4" ry="5" fill="'+dark+'"/><path class="yay" d="M40 70Q50 73 60 70Q51 88 40 70Z" fill="#ec6480" stroke="'+dark+'" stroke-width="2"/><path class="tear" d="M26 58Q17 71 26 71Q35 71 26 58" fill="#7edfff" stroke="white"/></svg>'
+}
+
 function studio(r,n){
  const free=n===10
  shell(r?(free?'Ghép tự do':models[n][0]):'Bác sĩ nhí · '+(n+1),'<div id="bench"><div id="mat"></div><div id="tray"></div></div><div id="gamebar"><button id="tell"></button><button id="again">↻</button></div>',()=>lobby(r))
@@ -187,9 +235,14 @@ function studio(r,n){
  }
  if(!r){
   let step=0
-  mat.innerHTML='<div class="patient">'+patients[n]+'</div><div class="coat">💗</div><div class="result"></div>'
+  mat.dataset.mood='hurt'
+  mat.innerHTML='<div class="patient">'+plush(n)+'</div><div class="coat">💗</div><div class="result"></div>'
   const result=mat.querySelector('.result')
+  const screen=document.createElement('output')
+  screen.className='vitals';screen.setAttribute('aria-live','polite')
+  mat.append(screen)
   function exam(){
+   mat.dataset.mood=step?'calm':'hurt'
    const k=cases[n][step],rub=k===4||k===13
    const [x,y,icon]=({2:[50,78,'💗'],3:[50,27,'💦'],4:[30,49,'🟤'],5:[72,51,'💥'],6:[50,55,'💧'],7:[50,77,'💤'],13:[50,55,'🦷']})[k]
    let strokes=0,last=null
@@ -199,20 +252,47 @@ function studio(r,n){
    say(k)
    handle(toolsFor[k],voice[k],(a,b)=>{
     if(!near(a,b)){last=null;return}
+    mat.dataset.mood='exam'
     if(!rub)return true
     if(last)strokes+=Math.min(12,Math.hypot(a-last[0],b-last[1]))
     last=[a,b];mark.style.opacity=Math.max(.25,1-strokes/50)
     return strokes>=38
    },(a,b)=>{
     last=null
-    if(!near(a,b)||rub&&strokes<38)return
+    if(!near(a,b)||rub&&strokes<38){mat.dataset.mood=step?'calm':'hurt';return}
     tray.replaceChildren();mark.remove();burst(mat)
-    result.textContent=({2:'💓',3:'✅',4:'✨',5:'🩹',6:'😋',7:'💤',13:'✨'})[k]
+    tell.disabled=true;stop()
+    mat.dataset.mood='exam'
+    result.textContent=toolsFor[k]
     result.style.left=x+'%';result.style.top=y+'%'
     if(k===7)mat.querySelector('.coat').classList.add('quilt')
-    mat.querySelector('.patient').animate([{rotate:'-7deg'},{rotate:'7deg'},{rotate:'0deg'}],{duration:550})
-    if(++step===cases[n].length){result.textContent=k===7?'💤':'💕';finish()}
-    else {tell.disabled=true;later(()=>{tell.disabled=false;result.textContent='';exam()},720)}
+    const temp=['36,7','36,8','36,6','36,9'][n%4]
+    screen.className='vitals'
+    screen.textContent=''
+    if(k===2){
+     clinicSound(true)
+     screen.innerHTML='<span>♥</span> <svg viewBox="0 0 90 30"><path d="M0 15H20L26 9L31 22L38 2L46 28L52 15H90" fill="none" stroke="#89ffcc" stroke-width="3"/></svg>'
+     mat.classList.add('listening')
+    }
+    if(k===3){
+     clinicSound(false)
+     screen.textContent='··· °C'
+     screen.animate([{opacity:.45},{opacity:1}],{duration:400,iterations:3})
+    }
+    function relief(){
+     mat.classList.remove('listening')
+     if(k===3)screen.textContent=temp+' °C'
+     mat.dataset.mood='happy'
+     result.textContent=({2:'💓',3:'✅',4:'✨',5:'🩹',6:'😋',7:'💤',13:'✨'})[k]
+     mat.querySelector('.patient').animate([{rotate:'-7deg'},{rotate:'7deg'},{rotate:'0deg'}],{duration:550})
+     if(++step===cases[n].length){
+      tell.disabled=false
+      result.textContent=k===7?'💤':'💕'
+      result.style.left='86%';result.style.top='22%'
+      finish()
+     }else later(()=>{tell.disabled=false;result.textContent='';exam()},k===3?1850:800)
+    }
+    later(relief,k===2?2260:k===3?1220:550)
    })
   }
   exam()

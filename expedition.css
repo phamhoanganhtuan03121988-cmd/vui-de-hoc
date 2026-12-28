@@ -160,3 +160,24 @@
 #mat svg,#tray svg{display:block;width:100%;height:100%;pointer-events:none}
 @media(max-height:460px) and (orientation:landscape){#mat{width:min(72cqw,93cqh);left:40%;top:50%}#tray{left:80%;top:0;height:100%;flex-wrap:wrap;align-content:center;gap:5px}#trip #tray button{width:min(8cqw,26cqh)}}
 
+
+#mat .patient{width:78%;top:39%;filter:drop-shadow(0 1.5cqw 1cqw #79413233);transform-origin:50% 85%;animation:breatheToy 3s infinite ease-in-out}
+.patient :is(.ooh,.yay,.tear,.ouch,.brow,.closedEye){display:none}
+[data-mood=hurt] :is(.ouch,.brow,.tear),[data-mood=exam] .ooh,[data-mood=happy] :is(.yay,.closedEye),[data-mood=calm] .yay{display:block}
+[data-mood=happy] .openEye{display:none}
+[data-mood=calm] .yay{transform-origin:50px 71px;transform:scale(.72,.38)}
+.patient .openEye{transform-origin:16px 55px;animation:blinkToy 3.2s infinite}
+.patient .tear{animation:tearToy 2s ease-in infinite}
+#mat .vitals{left:19%;top:11%;padding:2% 3%;background:#214354;color:#a7ffdc;font:800 6cqw monospace;white-space:nowrap;border:1cqw solid white;border-radius:4cqw;box-shadow:0 1cqw 2cqw #24356233;z-index:2;display:flex;align-items:center}
+#mat .vitals:empty{display:none}
+#mat .vitals svg{width:17cqw;height:8cqw}
+.vitals span{color:#ff819c;display:inline-block}
+.listening :is(.result,.vitals span){animation:pumpToy .78s 3}
+.listening .vitals path{stroke-dasharray:135;animation:traceToy .78s 3}
+#mat .result{filter:drop-shadow(0 0 1cqw white)}
+@keyframes breatheToy{50%{transform:translateY(-1%) scale(1.012)}}
+@keyframes blinkToy{0%,89%,98%,100%{transform:scaleY(1)}93%{transform:scaleY(.05)}}
+@keyframes tearToy{0%{opacity:0}35%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+@keyframes pumpToy{0%,22%,49%,100%{scale:1}7%{scale:1.32}30%{scale:1.2}}
+@keyframes traceToy{from{stroke-dashoffset:135}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#mat .patient,.patient .openEye,.patient .tear,.listening *{animation:none!important}}
