@@ -77,25 +77,96 @@ function speakTrip(lines,cb){
 }
 function shell(title,body,back){
  halt()
- D.innerHTML='<div class="rnav"><button id="rBack" aria-label="Quay lại">‹</button><strong>'+title+'</strong><button id="rHome" aria-label="Về vườn">⌂</button></div>'+body
+ delete D.dataset.isle;delete D.dataset.view;D.innerHTML='<div class="rnav"><button id="rBack" aria-label="Quay lại">‹</button><strong>'+title+'</strong><button id="rHome" aria-label="Về vườn">⌂</button></div>'+body
  $('rHome').onclick=()=>D.close();$('rBack').onclick=back;D.scrollTop=0
 }
+const finds=Object.keys(window.isleWords)
+progress.gifts??={}
+const foundCount=()=>Object.keys(progress.gifts).length
+const themeStyle=i=>'--pan:url(isles-'+(i<4?'east':'west')+'.png);--px:'+(i%2*100)+'%;--py:'+(Math.floor(i/2)%2*100)+'%;'
+const motion=['scuttle','bob','sailboat','rock','jump','rock','bob','jump','flutter','float','rock','scuttle','jump','rock','float','scuttle','bob','dive','bob','scuttle','jump','rock','bob','scuttle','rock','float','bob','rock','jump','float','float','bob']
+function tokenArt(id){
+ const cell=Math.floor(id/4)*2+id%2
+ return '<i aria-hidden="true" class="trinket '+motion[id]+'" style="background-image:url(isle-'+(id%4<2?'friends':'gifts')+'.png);background-position:'+cell%4*100/3+'% '+Math.floor(cell/4)*100/3+'%"></i>'
+}
+function landscape(i,view){
+ D.dataset.view=view;D.dataset.isle=i
+ const particles=range(0,view==='land'?16:7).map(j=>'<i style="left:'+((j*37+4)%99)+'%;top:'+((j*23+12)%85)+'%;--wait:-'+(j*1.81)+'s;--span:'+(5+j%6)+'s"></i>').join('')
+ D.insertAdjacentHTML('afterbegin','<div aria-hidden="true" class="panorama" style="'+themeStyle(i)+'"><div class="artwork"></div>'+particles+'</div>')
+}
+function burst(b){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(reduce)return
+ for(let j=0;j<9;j++){
+  const p=document.createElement('i'),t=j*2*Math.PI/9
+  p.className='glitter';p.textContent='✦';b.append(p)
+  p.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.5)'},{opacity:1,offset:.5},{opacity:0,transform:'translate('+Math.cos(t)*70+'px,'+(Math.sin(t)*70-28)+'px) scale(1.5)'}],{duration:720,easing:'ease-out'}).onfinish=()=>p.remove()
+ }
+}
 function atlas(){
- let n=nextStage(progress.last)
- shell('Hành trình • '+totalStars()+'/80 ⭐','<div class="islands">'+icons.map((id,i)=>'<button data-land="'+i+'" style="--land:'+['#ffdd9e','#acf0be','#ffbcdc','#d2c7ff','#94e5fa','#ffe28a','#bcd4ff','#fdc5a4'][i]+'"><b>'+(i+1)+'</b>'+pic(id)+'<strong>'+Q[44+i]+'</strong><small>'+countIsland(i)+'/10 ⭐</small></button>').join('')+'</div><button class="sail" id="sail">▶ '+(totalStars()===80?'Chơi lại':'Đi tiếp')+' · '+Q[44+Math.floor(n/10)]+'</button>',()=>D.close())
+ const n=nextStage(progress.last)
+ shell('Hành trình • '+totalStars()+'/80 ⭐','<div class="islands">'+icons.map((_,i)=>'<button data-land="'+i+'" style="'+themeStyle(i)+'"><div class="postcard">'+tokenArt(i*4)+'<b>'+(i+1)+'</b><small>'+countIsland(i)+'/10 ⭐</small></div><strong>'+Q[44+i]+'</strong></button>').join('')+'</div><div class="expedition"><button id="shelf">🎒 '+foundCount()+'/32</button><button class="sail" id="sail">▶ '+(totalStars()===80?'Chơi lại':'Đi tiếp')+' · '+Q[44+Math.floor(n/10)]+'</button></div>',()=>D.close())
+ D.dataset.view='atlas'
  D.querySelectorAll('[data-land]').forEach(b=>b.onclick=()=>land(+b.dataset.land))
+ $('shelf').onclick=()=>journal(atlas)
  $('sail').onclick=()=>enter(n)
  speakTrip([Q[0]])
 }
+function journal(back){
+ shell('Túi khám phá · '+foundCount()+'/32','<div class="journal">'+icons.map((_,i)=>'<div><button class="bookmark" data-bookmark="'+i+'" style="'+themeStyle(i)+'">'+Q[44+i]+'</button>'+range(4*i,4).map(id=>'<button data-treasure="'+id+'" aria-label="'+(progress.gifts[id]?finds[id]:'Tìm ở '+Q[44+i])+'">'+(progress.gifts[id]?tokenArt(id):'？')+'</button>').join('')+'</div>').join('')+'</div>',back)
+ D.dataset.view='journal'
+ D.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>land(+b.dataset.bookmark))
+ D.querySelectorAll('[data-treasure]').forEach(b=>b.onclick=()=>{
+  const id=+b.dataset.treasure
+  if(!progress.gifts[id])return land(Math.floor(id/4))
+  burst(b);speakTrip([finds[id]])
+ })
+ speakTrip([finds[34]])
+}
 function land(i){
  let n=Math.floor(progress.last/10)===i&&stars(progress.last)<4?progress.last:range(i*10,10).find(x=>stars(x)<4)
- shell(Q[44+i]+' · '+countIsland(i)+'/10 ⭐','<div class="footpath">'+range(0,10).map(j=>{
- let p=i*10+j,h=stars(p)
- return '<button data-stop="'+p+'" class="'+(h===4?'earned':p===n?'current':'')+'"><span>'+(h===4?'⭐':'🐾')+' '+(j+1)+'</span>'+pic(task(p*4).a)+'<small>'+h+'/4</small></button>'
- }).join('')+'</div><button class="sail" id="sail">▶ '+(n==null?'Chơi lại':'Chặng '+(n%10+1))+'</button>',atlas)
+ const positions=[[10,27],[30,14],[50,26],[70,14],[90,27],[90,74],[70,87],[50,74],[30,87],[10,74]]
+ const dots=positions.map(([x,y],j)=>{
+ const p=i*10+j,h=stars(p)
+ return '<button data-stop="'+p+'" aria-label="Chặng '+(j+1)+', '+h+' trên 4" style="left:'+x+'%;top:'+y+'%" class="'+(h===4?'earned':p===n?'current':'')+'">'+(h===4?'⭐':j+1)+(h>0&&h<4?'<small>'+'•'.repeat(h)+'</small>':'')+'</button>'
+ }).join('')
+ const cast=range(i*4,4).map((id,j)=>'<button class="friend" data-find="'+id+'" aria-label="'+finds[id]+'" style="left:'+[14,39,64,86][j]+'%;top:'+[[74,86,47,80],[69,78,39,62],[44,63,77,56],[75,55,30,76],[78,59,72,83],[71,81,62,73],[52,36,69,54],[70,46,28,74]][i][j]+'%">'+tokenArt(id)+'</button>').join('')
+ shell(Q[44+i]+' · '+countIsland(i)+'/10 ⭐','<div class="habitat">'+cast+'<output id="tagline" aria-live="polite"></output></div><div class="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+positions.map(p=>p.join(',')).join(' ')+'"/></svg>'+dots+'</div><div class="expedition"><button id="shelf">🎒 '+foundCount()+'/32</button><button class="sail" id="sail">▶ '+(n==null?'Chơi lại':'Chặng '+(n%10+1))+'</button><button id="tour" aria-label="Tìm theo tiếng gọi">🔎</button></div>',atlas)
+ landscape(i,'land')
+ const friends=[...D.querySelectorAll('[data-find]')]
+ let hunt=[]
+ function nameIt(){
+  $('tagline').textContent='🔎 '+finds[hunt[0]];if(muted)$('tagline').insertAdjacentHTML('afterbegin',tokenArt(hunt[0]))
+  speakTrip([finds[hunt[0]]])
+ }
+ $('tour').onclick=()=>{hunt=shuffle(range(i*4,4));nameIt()}
+ for(const b of friends){
+  const id=+b.dataset.find
+  b.classList.toggle('saved',!!progress.gifts[id])
+  b.onclick=()=>{
+   if(hunt.length&&hunt[0]!==id){
+    speakTrip([finds[id],finds[hunt[0]]])
+    friends[hunt[0]%4].classList.add('nudge')
+    return
+   }
+   friends.forEach(el=>el.classList.remove('nudge'))
+   const fresh=!progress.gifts[id]
+   progress.gifts[id]=true;saveTrip();burst(b);b.classList.add('saved')
+   $('shelf').textContent='🎒 '+foundCount()+'/32'
+   $('tagline').textContent=(fresh?'🎒 +1 · ':'')+finds[id]
+   if(hunt.length){
+    hunt.shift()
+    if(hunt.length){nameIt();return}
+    $('tagline').textContent='⭐ 4 / 4'
+    return speakTrip([finds[33]])
+   }
+   speakTrip([finds[id]])
+  }
+ }
  D.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>enter(+b.dataset.stop))
  $('sail').onclick=()=>enter(n??i*10)
- speakTrip([Q[44+i],Q[1]])
+ $('shelf').onclick=()=>journal(()=>land(i))
+ speakTrip([Q[44+i],finds[32],Q[1]])
 }
 function enter(n){
  stage=n;progress.last=n;replay=stars(n)===4;step=replay?0:range(0,4).find(j=>!progress.solved[n*4+j])
@@ -106,7 +177,8 @@ function reward(){
  let n=done?nextStage((stage+1)%80):stage
  if(done)progress.last=n
  saveTrip()
- shell(Q[44+i],'<div class="trophy"><div>'+(done?'⭐':'🐾')+'</div>'+pic(icons[i])+'<h2>'+(full?'Đủ 80 sao rồi!':done?'Thêm một ngôi sao!':'Còn '+(4-stars(stage))+' thử thách')+'</h2><p>'+totalStars()+' / 80 ⭐</p></div><button class="sail" id="sail">'+(full?'Bản đồ':done?'Đi tiếp →':'Thử lại →')+'</button><button id="rAtlas">8 đảo</button>',()=>land(i))
+ shell(Q[44+i],'<div class="trophy"><div>'+(done?'⭐':'🐾')+'</div>'+tokenArt(i*4+stage%4)+'<h2>'+(full?'Đủ 80 sao rồi!':done?'Thêm một ngôi sao!':'Còn '+(4-stars(stage))+' thử thách')+'</h2><p>'+totalStars()+' / 80 ⭐</p></div><button class="sail" id="sail">'+(full?'Bản đồ':done?'Đi tiếp →':'Thử lại →')+'</button><button id="rAtlas">8 đảo</button>',()=>land(i))
+ landscape(i,'prize')
  $('sail').onclick=()=>full?atlas():enter(n);$('rAtlas').onclick=atlas
  speakTrip([Q[full?35:!done?43:countIsland(i)===10?34:32]])
 }
@@ -121,6 +193,8 @@ function question(){
  const label=i=>sized?['','nhỏ','vừa','to'][i]:number?String(i):labels[i]
  const head=Q[44+Math.floor(stage/10)]+' • '+(stage%10+1)+' / 10'
  shell(head,'<div class="dots">'+range(0,4).map(j=>'<i class="'+(j===step?'here':progress.solved[stage*4+j]?'got':'')+'"></i>').join('')+'</div><button id="rPrompt">'+playerProfile.face()+'<span>'+playerProfile.label(Q[k])+'</span> 🔊</button><div id="rSample"></div><div id="rChoices" class="'+(vertical?'tall':'c'+cards.length)+'">'+cards.map((x,j)=>'<button aria-label="'+(k===26?'Thẻ '+(j+1):label(x))+'" data-choice="'+j+'">'+image(x)+'</button>').join('')+'</div><div class="rbar"><button id="rHelp">💡 Gợi ý</button><button id="rSkip">Đổi câu ↻</button></div>',()=>land(Math.floor(stage/10)))
+ landscape(Math.floor(stage/10),'play')
+ D.insertAdjacentHTML('beforeend','<div class="trailPal" aria-hidden="true">'+tokenArt(Math.floor(stage/10)*4+step)+'</div>')
  const buttons=Array.from($('rChoices').children),strip=$('rSample')
  let busy=false,matched=0,first=null,finished=false
  const show=()=>{strip.innerHTML=basket?'🧺':k===25&&!muted?'👂':sample.map(x=>pic(x)).join('')+(k===21?' ?':'');strip.className=k===3?'shadow':'';strip.hidden=!strip.innerHTML}
@@ -167,7 +241,7 @@ function question(){
    if(mode!=='sequence')speakTrip([mode==='pairs'?'Một cặp rồi!':labels[x]])
    return
   }
-  finished=true;progress.solved[ix]=1;saveTrip()
+  D.querySelector('.trailPal').classList.add('happy');burst(b);finished=true;progress.solved[ix]=1;saveTrip()
   const line=praise[state.cheer++%praise.length];save()
   $('rPrompt').children[1].textContent=playerProfile.label(line)
   $('rSkip').textContent='Tiếp →';$('rSkip').onclick=next

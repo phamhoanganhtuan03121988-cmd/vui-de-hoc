@@ -1,0 +1,112 @@
+#trip{isolation:isolate;background:linear-gradient(#c8f5ff,#76d6e3);width:min(960px,98vw);border-color:#fffefa;padding:clamp(8px,1.8vmin,18px)}
+#trip[data-view=land],#trip[data-view=play],#trip[data-view=prize]{background:#bce7e7;min-height:min(76dvh,630px)}
+#trip[data-view=land]{height:min(92dvh,670px);min-height:400px;overflow:hidden}
+#trip .rnav strong,#trip #tagline,#trip .trophy{padding:8px 16px;border-radius:20px;background:#fffef4f5;box-shadow:0 3px #16335524}
+#trip .rnav{position:relative;z-index:2}
+.panorama{position:absolute;z-index:-1;inset:0;overflow:hidden;container-type:size;pointer-events:none}
+.artwork,.postcard,#trip .journal .bookmark{background-image:var(--pan);background-size:200% 200%;background-position:var(--px) var(--py)}
+.artwork{width:max(101cqw,151cqh);height:max(101cqh,67.34cqw);position:absolute;left:50%;top:50%;translate:-50% -50%;animation:arrive 750ms ease-out}
+@keyframes arrive{from{transform:scale(1.12);opacity:.55}}
+[data-view=play] .artwork{filter:saturate(.92) brightness(.94)}
+[data-view=play] .panorama:after{content:'';position:absolute;inset:0;background:radial-gradient(#fff8eb77,transparent 80%)}
+#trip[data-view=play] #rSample{background:#fffef1e8;width:fit-content;padding:6px 12px;max-width:100%}
+#trip .trophy{margin:4vh auto 2vh;width:fit-content;padding:16px 32px}
+#trip .trophy .trinket{width:min(26vh,45vw);margin:auto}
+#trip .islands{gap:clamp(10px,1.6vw,18px)}
+#trip .islands button{background:#fffdf6;padding:0 0 8px;overflow:hidden;gap:8px;border-radius:24px}
+#trip .islands button strong{padding:0 3px}
+.postcard{position:relative;width:100%;aspect-ratio:1.5;display:block}
+.postcard>b,.postcard>small{position:absolute;top:6px;background:#fffdf6f5;padding:3px 6px;border-radius:20px}
+.postcard>b{left:6px;font-size:14px;min-width:24px}
+.postcard>small{right:6px;font-size:12px!important}
+.trinket{display:block;aspect-ratio:1;background-size:400% 400%;background-repeat:no-repeat;pointer-events:none;transform-origin:50% 85%;filter:drop-shadow(1px 4px 2px #351b2b41);animation:rock 3s infinite ease-in-out}
+.postcard .trinket{position:absolute;bottom:2%;left:29%;width:42%}
+#trip .expedition{display:flex;align-items:center;justify-content:center;gap:10px;position:relative}
+#trip .expedition button{font-size:clamp(14px,2.1vmin,20px);padding:11px 15px;margin:0}
+#trip[data-view=land] .expedition{position:absolute;bottom:3%;left:0;right:0}
+#trip .habitat{position:absolute;inset:8% 1% 43%;container-type:size}
+#trip .friend,#trip .trail button{position:absolute;translate:-50% -50%;padding:0}
+#trip .friend{width:clamp(54px,min(19cqw,47cqh),140px);aspect-ratio:1;background:none;border-radius:0;box-shadow:none}
+#trip .friend .trinket{width:100%;filter:drop-shadow(0 2px 1px white) drop-shadow(0 0 2px white) drop-shadow(0 7px 4px #38180040)}
+#trip .friend:not(.saved):after{content:'✦';position:absolute;right:0;top:-8%;color:#fff751;font-size:clamp(21px,3vw,36px);text-shadow:0 1px 3px #a36400;animation:twinkle 2s infinite}
+#trip .friend.nudge{animation:bounceFind .7s infinite}
+#trip #tagline{position:absolute;left:50%;top:5%;transform:translateX(-50%);font-size:clamp(13px,2vmin,19px);white-space:nowrap;pointer-events:none}
+#tagline:empty{display:none}
+#trip .trail{position:absolute;inset:60% 3% 17%;container-type:size}
+#trip .trail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.trail polyline{stroke:#fff2be;stroke-width:7;stroke-dasharray:4 12;vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;filter:drop-shadow(0 2px 2px #623a16)}
+#trip .trail button{width:clamp(42px,min(13cqw,39cqh),65px);aspect-ratio:1;border-radius:50%;border:3px solid white;color:#79512e;background:linear-gradient(#fffcdf,#ffdc9f);font-size:clamp(17px,3vmin,26px);box-shadow:0 4px #b87847,0 7px 9px #542a2644}
+#trip .trail button.earned{background:#67d3b8;box-shadow:0 4px #247f72}
+#trip .trail button.current{background:#ffe458;box-shadow:0 4px #b87847,0 0 0 5px #ff9543;animation:hereNow 2s ease-in-out infinite}
+#trip .trail small{position:absolute;bottom:0;left:0;right:0;color:#16855b}
+.glitter{position:absolute;top:45%;left:45%;pointer-events:none;z-index:5;color:#ffea55;font-size:23px;text-shadow:0 0 5px #fff}
+#trip .journal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px auto 6px}
+#trip .journal>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fffaf0;padding:6px;border-radius:18px}
+#trip .journal button{position:relative;padding:6px;background:#f4ebda;box-shadow:none}
+#trip .journal .bookmark{grid-column:1/-1;background-size:200% 200%;border-radius:14px;color:white;text-shadow:0 1px 5px #112b3b,0 0 6px #122345;background-color:#8aabbd;background-blend-mode:multiply}
+.journal .trinket{animation:none;width:min(8vh,14vw);max-width:100%;margin:auto}
+.panorama>i{position:absolute;width:10px;aspect-ratio:1;background:#fffba6;border-radius:50%;box-shadow:0 0 9px 3px #fffeb1;animation:drift var(--span) ease-in-out var(--wait) infinite;opacity:0}
+[data-isle="0"] .panorama i,[data-isle="4"] .panorama i{background:#ffffff21;border:2px solid #fffe;box-shadow:inset 3px 2px 2px white;width:18px;animation-name:bubbles}
+:is([data-isle="1"],[data-isle="2"],[data-isle="5"]) .panorama i{border-radius:90% 0;background:#aceb57;box-shadow:none;width:17px;animation-name:petal}
+[data-isle="2"] .panorama i{background:#ffb4dd;border-radius:80% 10% 50%}
+[data-isle="5"] .panorama i{background:#ffac35}
+[data-isle="3"] .panorama i{width:54px;height:12px;background:none;border-top:3px solid white;box-shadow:none;animation-name:breeze}
+[data-isle="7"] .panorama i{clip-path:polygon(50% 0,63% 38%,100% 50%,63% 60%,50% 100%,40% 60%,0 50%,40% 38%);width:25px;animation-name:twinkle}
+[data-view=play] .panorama i{opacity:.4}
+.trinket.jump{animation-name:bounceFind;animation-duration:3.5s}
+.trinket.scuttle{animation-name:scuttle}
+.trinket.bob{animation-name:floaty}
+.trinket.sailboat{animation:sailby 5s infinite ease-in-out}
+.trinket.flutter{animation:flap 1.2s ease-in-out infinite}
+.trinket.float{animation:floaty 2.4s ease-in-out infinite alternate}
+.trinket.dive{animation:leap 3.7s ease-in-out infinite}
+@keyframes rock{50%{transform:rotate(6deg)}25%,75%{transform:rotate(-4deg)}}
+@keyframes scuttle{25%{transform:translateX(-12%) rotate(-4deg)}75%{transform:translateX(12%) rotate(4deg)}}
+@keyframes sailby{50%{transform:translate(19%,-6%) rotate(6deg)}}
+@keyframes bounceFind{12%,36%{transform:scale(1.06,.93)}24%{transform:translateY(-18%) rotate(-4deg)}45%,100%{transform:none}}
+@keyframes floaty{50%{transform:translateY(-12%) rotate(5deg)}}
+@keyframes flap{25%,75%{transform:scaleX(.77) translateY(-8%)}50%{transform:translateY(-14%) rotate(6deg)}}
+@keyframes leap{30%{transform:translate(-8%,8%) rotate(-8deg)}53%{transform:translate(3%,-21%)}68%{transform:translate(10%,0) rotate(18deg)}}
+@keyframes hereNow{50%{transform:translateY(-4px)}}
+@keyframes drift{0%,100%{opacity:0}50%{opacity:1;transform:translate(32px,-50px)}}
+@keyframes bubbles{0%{opacity:0;transform:translateY(45px) scale(.6)}40%{opacity:.8}100%{opacity:0;transform:translate(13px,-120px)}}
+@keyframes petal{0%{opacity:0;transform:translate(-30px,-100px)}45%{opacity:.95}100%{opacity:0;transform:translate(60px,120px) rotate(360deg)}}
+@keyframes breeze{50%{opacity:.65;transform:translateX(140px)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.1)}}
+@media(max-width:610px){
+ #trip .journal{grid-template-columns:1fr}
+ #trip .islands button{gap:3px;font-size:13px;padding-bottom:5px;border-radius:16px}
+ #trip .islands{gap:9px}
+ #trip .expedition{gap:6px}
+ #trip .expedition button{padding:11px 9px}
+ #trip .postcard{aspect-ratio:1.55}
+ #trip .postcard>b,#trip .postcard>small{font-size:11px!important;top:3px;padding:3px}
+ #trip[data-view=land]{height:min(87dvh,730px)}
+ #trip .friend{width:21cqw}
+ #trip .trail{inset:59% 1% 18%}
+ #trip .rnav strong{padding:7px 9px}
+ #trip[data-isle="0"] .artwork,#trip[data-isle="3"] .artwork,#trip[data-isle="7"] .artwork{left:max(24%, calc(100% - 75cqh))}
+ #trip[data-isle="2"] .artwork,#trip[data-isle="6"] .artwork{left:min(78%,75cqh)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #trip[data-view=land]{height:95dvh;min-height:300px}
+ #trip .habitat{inset:11% 1% 45%}
+ #trip .trail{inset:56% 2% 20%}
+ #trip .trail button{width:37px}
+ #trip .expedition button{padding:6px 14px}
+ #trip .islands{grid-template-columns:repeat(4,1fr);gap:8px;margin:8px auto}
+ #trip .postcard{height:22vh;aspect-ratio:auto}
+ #trip .postcard .trinket{width:auto;height:74%;left:34%}
+ #trip .islands button{gap:2px;padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){#trip *,#trip *:after{animation:none!important}}
+
+#trip #tagline .trinket{width:38px;display:inline-block;vertical-align:middle;animation:none}
+#trip .habitat{inset:9% 1% 49%}
+#trip .habitat .friend{width:clamp(52px,min(20cqw,43cqh),123px)}
+#trip .trailPal{height:clamp(46px,11dvh,98px);aspect-ratio:1;margin:1vh auto 0;pointer-events:none}
+#trip .trailPal.happy{animation:bounceFind 1s both}
+#trip .trailPal .trinket{height:100%}
+@media(max-height:610px){#trip .trailPal{display:none}}
+@media(max-height:480px){#trip .habitat{inset:13% 1% 48%}#trip #tagline{top:0;padding:3px 8px}#trip #tagline .trinket{width:26px}}
+@media(prefers-reduced-motion:reduce){#trip .trailPal.happy{animation:none}}

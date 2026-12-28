@@ -58,7 +58,7 @@ main{gap:2.5vh;justify-content:center}
 .stickers button{font-size:14px;margin:0;color:#244565;background:#fff4da;align-content:start;padding:5px}
 .stickers .pic{width:90%}
 @media(max-width:650px){#mix{font-size:14px;padding:10px}#actions{flex-wrap:wrap}#actions button{font-size:14px;padding:10px 8px}.menu .art{height:min(11svh,24vw)}.stickers button{font-size:12px}#album{padding:12px}}
-#village{background:#b3f3b5}#actions{flex-wrap:wrap}</style><link rel="stylesheet" href="islands.css">
+#village{background:#b3f3b5}#actions{flex-wrap:wrap}</style><link rel="stylesheet" href="islands.css"><link rel="stylesheet" href="expedition.css">
 <svg id="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg>
 <header><button id="brand" aria-label="Về vườn"></button><nav><button id="browse" aria-label="Danh sách vòng chơi">☷ <span>Vòng chơi</span></button><button id="sound" aria-label="Âm thanh"></button><button id="parent" aria-label="Góc ba mẹ"></button></nav></header>
 <main><button hidden id="voiceNotice" onclick="say(phrase)">Chưa nghe được Thỏ? Kiểm tra âm lượng hoặc mở lại trò chơi để tải giọng Việt. Chạm để thử lại.</button><nav><button id="rabbit" aria-label="Nghe lại"></button><button id="bubble"><small id="hint"></small><h1 id="title" aria-live="polite"></h1></button></nav><section id="tiles"></section><footer id="actions"></footer></main>
@@ -298,7 +298,7 @@ rec.onclick=async()=>{if(recorder?.state==='recording')return finish()
 try{stop();rec.disabled=true;stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!$('panel').open)return finish()
 let key='tho:'+lines.value;recorder=new MediaRecorder(stream);recorder.ondataavailable=ev=>{if(!ev.data.size)return;let f=new FileReader();f.onload=()=>{try{localStorage.setItem(key,f.result);info()}catch{msg.textContent='Bộ nhớ đầy. Hãy xóa bớt bản thu.'}};f.readAsDataURL(ev.data)}
 recorder.start();lines.disabled=$('listen').disabled=$('erase').disabled=true;rec.textContent='Dừng và lưu';msg.textContent='Đang thu, tối đa 6 giây…';timer=setTimeout(finish,6000)}catch{finish();msg.textContent='Không mở được mic. Hãy kiểm tra quyền micro của trình duyệt.'}finally{rec.disabled=false}}
-</script><script src="islands.js"></script></html>
+</script><script src="isle-vi.js"></script><script src="islands.js"></script></html>
 
 
 
