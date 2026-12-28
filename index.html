@@ -1,0 +1,305 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vui để học • Vườn Thỏ Bông</title><meta name="theme-color" content="#96d8e4"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script defer src="install.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#97e1fc,#e4faff 65%,#afe488 65%);color:#254563;font:700 20px "Segoe UI",sans-serif;min-height:100svh}button{cursor:pointer;color:inherit;font:inherit;border:none;background:white;border-radius:99px;box-shadow:0 5px #26465d26;touch-action:manipulation;transition:transform .2s;padding:12px 20px}button:hover{transform:translateY(-4px)}button:active{transform:scale(.94)}svg{display:block;width:100%}#sky{position:fixed;inset:0;height:100%;z-index:-1}header,nav,section,main,footer{display:flex;align-items:center;justify-content:center;gap:16px}header{justify-content:space-between;padding:20px 4vw}header button{height:54px;display:flex;align-items:center;gap:8px;font-size:16px}header svg,footer svg{width:28px}#brand{background:none;box-shadow:none;font-size:clamp(21px,3vw,36px);font-weight:1000;letter-spacing:-1px;padding:0}#brand svg{width:52px}main{flex-direction:column;min-height:calc(94svh - 94px);padding:0 3vw 5vh;gap:3vh}#rabbit{width:clamp(120px,17vw,210px);padding:0;background:none;box-shadow:none;animation:float 4s infinite ease-in-out}h1{font-size:clamp(24px,3.3vw,47px);margin:0;letter-spacing:-1px}#bubble{position:relative;background:#fffefa;padding:18px 32px;border-radius:35px;box-shadow:0 6px #518da620;text-align:left}#bubble:before{content:'';position:absolute;left:-16px;bottom:30%;border:12px solid transparent;border-right:18px solid #fffefa;border-left:0}small{color:#257975;font-size:clamp(15px,1.6vw,22px)}#sample{display:inline-block;width:62px;vertical-align:middle}section{gap:2vw;width:min(100%,1000px)}.tile{position:relative;width:32%;padding:0 0 17px;border:7px solid white;border-radius:38px;background:var(--bg);box-shadow:0 9px #34696430,0 15px 25px #32644018;font-size:clamp(20px,2.2vw,32px);font-weight:800}.tile svg{height:clamp(145px,28vh,280px);animation:float 4s infinite ease-in-out}.tile:nth-child(2) svg{animation-delay:-2s}.tile:nth-child(3) svg{animation-delay:-1s}.tile span{display:inline-block}footer button{display:flex;align-items:center;gap:8px;font-size:18px}footer:empty{display:none}dialog{border:none;border-radius:26px;padding:26px;width:min(94%,480px);color:inherit;font-size:16px}dialog::backdrop{background:#16345388}dialog button,select{padding:10px;border-radius:15px;background:#def6fa;margin:6px 0;font:inherit;max-width:100%}i{position:fixed;pointer-events:none;font-style:normal;animation:pop 1s forwards;font-size:32px}@keyframes float{50%{transform:translateY(-7px)}}@keyframes pop{to{transform:translate(var(--x),-150px) rotate(90deg);opacity:0}}@media(max-width:650px) and (orientation:portrait){header{padding:12px 3vw}header button{padding:10px;height:45px}nav{gap:8px}nav span{display:none}#brand svg{width:37px}main{gap:16px;min-height:88svh}#rabbit{width:27vw}#bubble{padding:12px 15px;border-radius:23px}h1{font-size:22px}section{flex-direction:column;gap:14px}.tile{width:91%;height:clamp(102px,17svh,165px);display:flex;align-items:center;justify-content:space-evenly;padding:0;border-radius:28px;border-width:5px;font-size:23px}.tile svg{height:100%;width:47%}.tile span{width:49%}.play svg{width:100%}footer button{font-size:16px;padding:10px}}@media(max-height:540px) and (orientation:landscape){header{padding:5px 3vw}header button{height:39px}#rabbit{width:90px}#bubble{padding:6px 18px}.tile svg{height:28vh}.tile{padding:0;border-width:4px}main{gap:2vh;padding-bottom:10px}footer button{padding:5px 12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.pic{display:block;aspect-ratio:1;flex:none;background:url(animals.png) no-repeat;background-size:400% 400%;clip-path:inset(1% round 12%)}.toy{background-image:url(toys.png);mask-image:radial-gradient(ellipse closest-side,#000 83%,transparent 100%);mask-size:116% 116%;mask-position:center}
+#rabbit{width:clamp(100px,17vh,180px);filter:drop-shadow(0 6px 4px #65442c25)}
+#hint{display:flex;align-items:center;gap:12px}#hint .pic{width:55px}
+#bubble{padding:13px 26px}h1{font-size:clamp(21px,3vw,42px)}
+main{gap:2.5vh;justify-content:center}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vh,26px);max-width:920px}
+.menu .tile{width:100%;padding:7px 0 12px;font-size:clamp(19px,2.7vh,29px)}
+.tile{overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#ffffffa8,transparent 70%),var(--bg);box-shadow:0 7px 0 #38634236,inset 0 -6px 0 #593f7310,0 13px 24px #466a6e19;border-width:5px;border-radius:32px}
+.art{display:flex;align-items:center;justify-content:center;height:clamp(150px,30vh,305px);padding:6px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 5px 3px #77452321)}
+.menu .art{height:clamp(105px,19vh,215px)}.tile:nth-child(even) .art{animation-delay:-2s}
+.art .pic{height:100%;max-width:100%;background-size:400% 400%;width:auto}
+.art .pic:has(~.pic),.art .pic+.pic{height:auto;width:49%}
+.art:has(:nth-child(3)) .pic{width:33%}
+.play{padding:8px 0}.play .art{height:auto;aspect-ratio:1}
+@media(max-width:650px) and (orientation:portrait){
+.menu{grid-template-columns:1fr 1fr;gap:14px}.menu .tile{display:block;height:auto;padding:4px 0 7px;border-radius:24px}.menu .art{height:min(15svh,32vw)}.menu .tile span{width:100%}
+#rabbit{width:23vw}#bubble{padding:9px 12px}#hint .pic{width:38px}h1{font-size:20px}.play .art{height:100%;width:100%;aspect-ratio:auto}.play .art .pic{max-width:48%;max-height:100%;width:auto}.play .art:has(:nth-child(3)) .pic{width:min(30%,12svh);height:auto}footer{gap:6px}footer button{font-size:14px;padding:11px}main{padding-bottom:2vh}}
+@media(max-height:540px) and (orientation:landscape){.menu .tile{display:flex;align-items:center;padding:3px;font-size:17px}.menu .art{height:21vh;width:45%}#rabbit{width:16vh}#hint .pic{width:30px}#bubble{padding:5px 18px}.play .art{height:30vh;aspect-ratio:auto}.menu{gap:13px}main{min-height:80vh}}
+@media(prefers-reduced-motion:reduce){i{display:none}}
+@media(max-width:650px) and (orientation:portrait){.play .art:has(:nth-child(2)) .pic{width:min(30%,12svh);height:auto}}
+#catalog button{display:block;width:100%;text-align:left}summary{cursor:pointer;padding:12px;background:#ffedc4;border-radius:15px;margin:6px 0}
+#again .pic{width:150px;margin:auto}#again{border-radius:30px}#mix{background:#ffe477;padding:10px 28px}
+#hint{font-size:16px;flex-wrap:wrap;gap:5px}
+.menu .art{height:min(16vh,18vw)}
+@media(max-width:650px){header nav{gap:5px}#browse{font-size:22px}header button{padding:7px}#brand{font-size:17px}#brand svg{width:27px}.menu .art{height:min(13svh,30vw)}#hint{font-size:13px}#hint .pic{width:32px}}
+
+#voiceNotice{max-width:520px;font-size:15px;background:#fff6d6}
+#rabbit.talk{animation:bob .48s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px) rotate(-4deg) scale(1.035)}}
+.set0{background-image:url(set0.png)}.set1{background-image:url(set1.png)}.set2{background-image:url(set2.png)}.set3{background-image:url(set3.png)}.set4{background-image:url(set4.png)}.set5{background-image:url(set5.png)}
+.tile small{display:block;font-size:14px;margin-top:2px}
+.menu .art{height:min(14vh,17vw)}
+.menu .tile{padding:4px 0 10px}
+.pattern{display:flex;align-items:center;font-size:26px;color:#177d78}
+#hint .pattern .pic{width:clamp(30px,6vw,62px)}
+.scale{width:100%;aspect-ratio:1}.scale .pic{width:100%!important;max-width:none!important}.s1{transform:scale(.38)}.s2{transform:scale(.67)}
+.memory{display:grid;grid-template-columns:1fr 1fr;max-width:min(55vh,95vw);gap:12px}
+.memory .tile{width:100%;padding:0;height:auto;aspect-ratio:1.1;border-radius:22px}
+.memory .art{width:100%;height:100%;aspect-ratio:auto}
+.hiddenCard .art{visibility:hidden}
+.hiddenCard:after{content:'?';position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(#ffffff42 10%,transparent 11%) 0 0/24px 24px,#699ce1;color:white;font-size:clamp(38px,7vh,66px)}
+#title{max-width:720px;font-size:clamp(20px,2.6vw,36px)}
+@media(max-width:650px) and (orientation:portrait){
+.menu .art{height:min(12svh,25vw)}.menu .tile span{font-size:17px}.tile small{font-size:12px}
+#mix{padding:10px 15px}#title{font-size:18px}
+.scale{height:100%;width:auto}.memory .art .pic{max-width:100%}
+#bubble{max-width:66vw}#hint .pattern .pic{width:9vw}
+}
+@media(max-height:540px) and (orientation:landscape){.menu .tile small{display:none}.menu .art{height:18vh}.scale{height:100%;width:auto}.memory{max-width:47vh}}
+
+#hint span{display:inline}#album{width:min(92vw,670px)}
+.stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stickers>*{background:#edf5fa;text-align:center;border-radius:16px;display:grid;place-items:center;color:#91a8bd;font-size:28px;min-height:65px}
+.stickers button{font-size:14px;margin:0;color:#244565;background:#fff4da;align-content:start;padding:5px}
+.stickers .pic{width:90%}
+@media(max-width:650px){#mix{font-size:14px;padding:10px}#actions{flex-wrap:wrap}#actions button{font-size:14px;padding:10px 8px}.menu .art{height:min(11svh,24vw)}.stickers button{font-size:12px}#album{padding:12px}}
+#village{background:#b3f3b5}#actions{flex-wrap:wrap}</style>
+<svg id="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg>
+<header><button id="brand" aria-label="Về vườn"></button><nav><button id="browse" aria-label="Danh sách vòng chơi">☷ <span>Vòng chơi</span></button><button id="sound" aria-label="Âm thanh"></button><button id="parent" aria-label="Góc ba mẹ"></button></nav></header>
+<main><button hidden id="voiceNotice" onclick="say(phrase)">Chưa nghe được Thỏ? Mở bằng Edge có Internet hoặc bật giọng Việt trên máy. Chạm để thử lại.</button><nav><button id="rabbit" aria-label="Nghe lại"></button><button id="bubble"><small id="hint"></small><h1 id="title" aria-live="polite"></h1></button></nav><section id="tiles"></section><footer id="actions"></footer></main>
+<dialog id="album"><button style="float:right" onclick="this.parentNode.close()">Đóng</button><h2>Sổ hình của bé</h2><p>Chạm vào hình để nghe Thỏ đọc tên.</p><div id="pages"></div></dialog><dialog id="book"><button style="float:right" onclick="this.parentNode.close()">Đóng</button><h2>25 vòng chơi</h2><p>Dấu ✓ là câu đã chơi hoặc bỏ qua. Chạm một câu để chơi từ đó.</p><div id="catalog"></div></dialog><dialog id="panel"><button style="float:right" id="closePanel">Đóng</button><h2>Góc ba mẹ</h2><button id="installGame" hidden>Cài Thỏ Bông</button><p id="offlineState">Mở đường dẫn web để cài ứng dụng.</p><p>Trên iPhone, mở bằng Safari, chọn Chia sẻ rồi chọn Thêm vào Màn hình chính. Trên Android, chọn Cài đặt ứng dụng trong trình đơn Chrome.</p><p>Để con tự chọn trò. Chạm Thỏ Bông để nghe lại. Thỏ tự đọc và khen bé bằng giọng Hoài My trên Edge khi có mạng, hoặc giọng Việt của thiết bị. Chọn ☷ để xem từng vòng. Mỗi vòng có 4 câu. Sau lời khen, Thỏ chuyển câu và nghỉ khi hết vòng. Khi con muốn nghỉ, hãy cùng tìm một món đồ ngoài đời giống hình vừa chơi.</p><p>Chọn một câu rồi thu giọng của ba mẹ. Bản thu lưu trong trình duyệt này và được ưu tiên hơn giọng đọc của máy.</p><select id="lines"></select><br><button id="record">Thu âm</button> <button id="listen">Nghe thử</button> <button id="erase">Xóa bản thu</button><p id="status"></p></dialog>
+<script>
+const $=id=>document.getElementById(id),svg=(s,v='0 0 260 210')=>'<svg viewBox="'+v+'" aria-hidden="true">'+s+'</svg>',e=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>',g=(s,x,y,k=1,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')">'+s+'</g>',p=(d,c='none',stroke='none',w=4)=>'<path d="'+d+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>',ink='#493748',face=e(-19,0,5,7,ink)+e(19,0,5,7,ink)+e(-29,11,9,5,'#ff968f')+e(29,11,9,5,'#ff968f')+p('M-7 7Q0 17 7 7','none',ink,3),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const cloud=p('M0 0a30 30 0 0 1 35-40a50 50 0 0 1 96 0Q190-48 180 0Z','#fffdf4')
+$('sky').innerHTML=g(cloud,70,270,1.25)+g(cloud,1140,330,.8)+g(cloud,930,135,.48)+g(e(0,0,55,55,'#ffda57')+face+seq(12,i=>g(p('M0 -69V-81','none','#ffda57',10),0,0,1,i*30)),1200,173)+p('M0 500Q300 370 740 660Q1230 370 1440 470V900H0Z','#9bdc93')+p('M0 600Q260 480 770 680Q1200 550 1440 610V900H0Z','#c5ed89')+p('M0 740Q470 640 850 740T1440 700V900H0Z','#a5df79')+seq(38,i=>g(seq(5,j=>g(e(0,-10,7,10,i%3?'#fffef0':'#ffaaa2'),0,0,1,j*72))+e(0,0,7,7,'#ffc648'),i*173%1440,740+i*79%160,.45+i%4*.24))
+$('brand').innerHTML=svg(['#ff7b71','#ffce48','#48c6a0'].map((c,i)=>p('M15 47a35 35 0 0 1 70 0','none',c,12)).map((s,i)=>g(s,14*i,13*i,1-i*.28)).join(''),'0 0 100 60')+'Vui để học'
+const icon=d=>svg(p(d,'none','#275574',2.2),'0 0 28 28')
+$('parent').innerHTML=icon('M4 13L14 4L24 13V24H4ZM10 14Q11 10 14 14Q18 10 18 15L14 19L10 15Z')+'<span>Góc ba mẹ</span>'
+
+const colors=['#ff646b','#ffca34','#479ffd']
+const hello='Bé chơi gì nào?',yay='Mình tìm thấy rồi!'
+const labels='thỏ trắng|mèo con|cún con|gà con|voi con|ếch xanh|vịt trắng|cá vàng|quả táo|quả chuối|quả dâu tây|chùm nho|quả dứa|miếng dưa hấu|quả cam|quả lê|bóng đỏ|bóng vàng|bóng xanh dương|bóng xanh lá|hình tròn|hình vuông|hình tam giác|ngôi sao|ô tô|máy bay|thuyền buồm|tàu hỏa|quả bóng đá|gấu bông|cái trống|con quay'.split('|')
+const clues='Bạn nào tai dài, thích cà rốt?|Ai kêu meo meo?|Ai sủa gâu gâu?|Bạn nhỏ nào kêu chiếp chiếp?|Bạn nào có vòi dài?|Ai kêu ộp ộp?|Bạn nào kêu cạp cạp?|Bạn nào có vây để bơi?|Quả đỏ nào có một chiếc lá?|Quả nào cong như trăng non?|Quả đỏ nào có hạt bên ngoài?|Quả nào mọc thành chùm?|Quả nào đội vương miện lá?|Miếng nào ruột đỏ, vỏ xanh?|Quả nào tròn và có vỏ màu cam?|Quả nào xanh, nhỏ trên, to dưới?|Bóng nào đỏ như quả táo?|Bóng nào vàng như chuối chín?|Bóng nào xanh như bầu trời?|Bóng nào xanh như lá cây?|Hình nào tròn như bánh xe?|Hình nào có bốn cạnh bằng nhau?|Hình nào có ba góc?|Hình nào có năm cánh?|Xe nào chạy trên đường phố?|Chiếc nào bay trên trời?|Chiếc nào có buồm đón gió?|Xe nào chạy trên đường ray?|Bé dùng chân đá quả nào?|Bạn nào mềm để bé ôm ngủ?|Gõ vào đâu nghe tùng tùng?|Món nào xoay trên một chân?'.split('|')
+const names=['Bạn thú','Trái cây','Đồ chơi','Màu sắc','Tập đếm','Hình khối'],covers=[1,10,27,16,3,23],bg=['#ffe2c3','#ffe0e6','#d6edff','#ddf7e8','#fff0b9','#e7dfff']
+const range=(start,n)=>Array.from({length:n},(_,i)=>start+i)
+const groups=[range(0,8),range(8,8),range(24,8),range(16,4),[1,2,3],range(20,4)]
+const nums=['','một','hai','ba']
+const counted=id=>[1,3,6,7].includes(id)?'chú '+labels[id]:[24,25].includes(id)?'chiếc '+labels[id]:id===29?'chú gấu bông':labels[id]
+const oldDecks=groups.map((ids,m)=>m===4?[1,3,6,7,8,9,10,14,24,25,28,29].flatMap(id=>ids.map(n=>({id,answer:n,q:'Đâu là '+nums[n]+' '+counted(id)+'?'}))):ids.flatMap(id=>[{id,answer:id,q:'Bé tìm '+labels[id]+' nhé!'},{id,answer:id,q:clues[id],riddle:true}]))
+function pic(id){let j=id%16;return '<b aria-hidden="true" class="pic '+(id>=32?'set'+Math.floor((id-32)/16):id>=16?'toy':'')+'" style="background-position:'+((j%4)*100/3)+'% '+(Math.floor(j/4)*100/3)+'%"></b>'}
+$('rabbit').innerHTML=pic(0)
+function shuffle(items){let a=items.slice();for(let j=a.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+
+const praise=[yay,'Bé giỏi quá!','Đúng rồi, bé ơi!','Hoan hô bé nhé!','Ôi, bé tinh mắt quá!','Thỏ Bông vui quá!']
+const doneLine='Hết một vòng rồi! Bé muốn chơi nữa không?'
+const oldRounds=groups.map((ids,m)=>{
+ const deck=oldDecks[m]
+ if(m===4)return range(0,9).map(r=>range(0,4).map(k=>deck[((r%3)*4+k)*3+(Math.floor(r/3)+k)%3]))
+ return range(0,ids.length/2).map(r=>range(0,4).map(k=>deck[((r*4+k)%ids.length)*2+((k+Math.floor(r*4/ids.length))%2)]))
+})
+
+const classic=location.search.includes('review')
+labels.push(...[
+'cừu con|heo con|bò sữa|ngựa nâu|sư tử|hổ con|hươu cao cổ|ngựa vằn|khỉ con|gấu trúc|gấu túi|sóc nâu|chim cánh cụt|bạch tuộc|rùa xanh|cua đỏ',
+'quả xoài|quả bơ|đôi anh đào|quả mận tím|quả ki wi|quả đào|quả thanh long|quả dừa|quả cà chua|củ cà rốt|bông cải xanh|quả bí ngô|bắp ngô|quả cà tím|quả ớt chuông|cây nấm',
+'xe cứu hỏa|xe cứu thương|xe đưa đón học sinh|máy kéo|xe đạp|máy xúc|trực thăng|tên lửa|diều nhiều màu|rô bốt|vịt cao su|tháp vòng|đàn gõ|đàn ghi ta|chuông vàng|đôi lục lạc',
+'ủng đỏ|ủng vàng|ủng xanh lá|ủng xanh dương|ba lô cam|ba lô hồng|ba lô tím|ba lô xanh dương|bướm đỏ|bướm vàng|bướm tím|bướm hồng|hoa cam|hoa xanh dương|hoa hồng phấn|hoa vàng',
+'bánh tròn|bánh vuông|miếng pi za tam giác|bánh ngôi sao|đồng hồ tròn|cửa sổ vuông|lều tam giác|sao biển|gối trái tim|trứng bầu dục|sách hình chữ nhật|đá quý hình thoi|bánh trái tim|bóng bầu dục|quân đô mi nô|diều hình thoi',
+'chú ong|chú bọ rùa|chú ốc sên|chú sâu|cây kem|chiếc bánh kem|chiếc bánh vòng|viên kẹo|hạt sồi|chiếc lá|quả thông|bông cúc|mặt trăng|cầu vồng|mặt trời|đám mây'
+].flatMap(s=>s.split('|')))
+const puzzles=[
+'Ai kêu ủn ỉn?|Bạn nào có bờm và đuôi dài?|Ai có vằn đen trên bộ lông cam?|Bạn nào có sọc đen trắng?|Ai thích ăn tre?|Bạn nào có đuôi xù, thích ăn hạt?|Ai có tám tay?|Bạn nào có hai chiếc càng?',
+'Quả nào có hạt to ở giữa?|Quả nào có vỏ tím?|Quả nào màu hồng và có một chiếc lá?|Quả nào có lớp vỏ nâu cứng?|Thỏ thích ăn củ dài màu cam nào?|Quả nào màu cam, hay dùng nấu súp?|Quả nào dài và có màu tím?|Bạn nào có mũ màu trắng?',
+'Xe nào đưa người bệnh tới bệnh viện?|Xe nào giúp bác nông dân kéo cày?|Xe nào có gầu để đào đất?|Chiếc nào bay vào vũ trụ?|Bạn nào là người máy?|Đồ chơi nào có nhiều vòng xếp chồng?|Đàn nào có dây để gảy?|Nhạc cụ nào có hai tay cầm để lắc?',
+'Ủng nào vàng như nắng?|Ủng nào xanh như trời?|Ba lô màu hồng đâu nhỉ?|Ba lô nào màu xanh dương?|Bướm nào vàng như chuối?|Bướm nào màu hồng?|Hoa nào xanh như biển?|Hoa nào vàng như mặt trời?',
+'Bánh nào có bốn cạnh bằng nhau?|Bánh nào có năm cánh?|Ô cửa nào có hình vuông?|Bạn nào hình ngôi sao sống dưới biển?|Quả nào có hình bầu dục?|Viên đá nào có hình thoi?|Quả bóng nào có hình bầu dục?|Cánh diều nào có hình thoi?'
+].map(s=>s.split('|'))
+const paths=[32,48,64,80,112,96]
+const journey=paths.map((base,m)=>range(0,8).map(r=>{
+ const a=base+r*2,b=a+1,c=r?a-2:[1,9,25,18,3,22][m],pool=[a,b,c]
+ const x=labels[a],y=labels[b],big=r%4<2,n=1+r%3
+ const first=m===4?{id:a,answer:n,kind:'count',pool:[1,2,3],q:'Đâu là '+nums[n]+' '+x+'?'}:{id:a,answer:a,pool,q:'Bé tìm '+x+' nhé!'}
+ const second=m===4?{id:b,answer:r%2?1:3,kind:'count',pool:[1,2,3],q:'Nhóm nào có '+(r%2?'ít':'nhiều')+' '+y+' nhất?'}:{id:b,answer:b,pool:[a,b],q:puzzles[m===5?4:m][r],riddle:true}
+ const seqIds=r<4?[a,b,a,b]:[a,a,b,a,a]
+ const pattern={id:r<4?a:b,answer:r<4?a:b,kind:'pattern',pool,seqIds,q:'Dãy '+x+' và '+y+' còn thiếu hình nào?'}
+ const size={id:a,answer:big?3:1,kind:'size',pool:[1,2,3],q:'Tìm '+x+(big?' to nhất':' nhỏ nhất')+' nhé!'}
+ const odd={id:b,answer:b,kind:'odd',pool:[a,a,b],q:'Trong nhóm có '+x+', hình nào khác hai hình còn lại?'}
+ const memory={id:a,answer:a,kind:'memory',pool:[a,b,a,b],q:'Lật thẻ tìm hai cặp '+x+' và '+y+' nhé!'}
+ return [first,second,r%2?pattern:size,r%2?memory:odd]
+}))
+const rounds=classic?oldRounds:journey,decks=rounds.map(rs=>rs.flat())
+if(!classic){names[1]='Rau quả';names[2]='Xe và đồ chơi';covers.splice(0,6,36,54,64,90,112,99)}
+$('book').querySelector('h2').textContent=classic?'Ôn lại · 25 vòng':'Khám phá · 48 vòng'
+const key=classic?'tho-rounds-v3':'tho-discover-1'
+let state
+try{state=JSON.parse(localStorage.getItem(key))}catch{}
+state??={seen:[],cursor:[],mix:0,cheer:0}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+let mixed=false,round=0,pos=0,advance
+state.found??=[]
+function collect(item){
+ if(classic)return
+ state.found??=[]
+ for(let id of item.pool)if(id>=32&&rounds[mode][round].slice(0,2).some(x=>x.id===id)&&!state.found.includes(id))state.found.push(id)
+ if(!state.found.includes(item.id))state.found.push(item.id)
+ save()
+}
+function album(){
+ stop()
+ const pages=$('pages')
+ pages.innerHTML=paths.map((base,m)=>{
+ const found=range(base,16).filter(id=>state.found?.includes(id))
+ return '<h3>'+names[m]+' · '+found.length+'/16</h3><div class="stickers">'+range(base,16).map(id=>found.includes(id)?'<button data-id="'+id+'">'+pic(id)+labels[id]+'</button>':'<div aria-label="Chưa mở">?</div>').join('')+'</div>'
+ }).join('')
+ pages.querySelectorAll('button').forEach(b=>b.onclick=()=>say(labels[b.dataset.id]))
+ $('album').onclose=stop;$('album').showModal()
+ if(!state.found?.length)say('Bé chơi một vòng để mở hình nhé!')
+}
+function mark(){if(!state.seen.includes(phrase))state.seen.push(phrase);save()}
+function pending(m){return rounds[m].flat().filter(x=>!state.seen.includes(x.q))}
+function start(m,any=false){
+ mixed=any
+ if(any){
+ if(!groups.some((_,i)=>pending(i).length)){state.seen=[];state.cursor=[]}
+ m=range(0,6).map(k=>(state.mix+k)%6).find(i=>pending(i).length)
+ }else if(!pending(m).length){state.seen=state.seen.filter(q=>!decks[m].some(x=>x.q===q));state.cursor[m]=0}
+ let all=rounds[m].flat(),idx=state.cursor[m]||0
+ while(state.seen.includes(all[idx].q))idx=(idx+1)%all.length
+ round=Math.floor(idx/4);pos=idx%4;save();render(m)
+}
+function onward(){
+ clearTimeout(advance)
+ if(!won)mark()
+ state.cursor[mode]=(round*4+pos+1)%decks[mode].length
+ let next=range(1,4).map(k=>(pos+k)%4).find(i=>!state.seen.includes(rounds[mode][round][i].q))
+ if(next>=0){state.cursor[mode]=round*4+next;pos=next;save();return render(mode)}
+ if(mixed)state.mix=(mode+1)%6
+ save();phrase=doneLine
+ $('title').textContent='Xong vòng '+(round+1)+' rồi!'
+ $('hint').textContent=names[mode]+' • 4/4'
+ $('tiles').className='finish'
+ $('tiles').innerHTML='<button id="again">'+pic(0)+'Chơi tiếp →</button>'
+ $('actions').innerHTML='<button id="back">⌂ Về vườn</button>'
+ $('back').onclick=()=>render()
+ $('again').onclick=()=>start(mode,mixed)
+ say(doneLine)
+}
+function list(){
+ clearTimeout(advance);stop()
+ $('catalog').innerHTML=rounds.map((rs,m)=>'<details '+(m===Math.max(0,mode)?'open':'')+'><summary>'+names[m]+' · '+(decks[m].length-pending(m).length)+'/'+decks[m].length+'</summary>'+rs.map((xs,r)=>'<h3>Vòng '+(r+1)+'</h3>'+xs.map((x,k)=>'<button data-go="'+[m,r,k]+'">'+(state.seen.includes(x.q)?'✓ ':'')+x.q+'</button>').join('')).join('')+'</details>').join('')
+ $('catalog').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ let [m,r,k]=b.dataset.go.split(',').map(Number)
+ $('book').close();mixed=false;round=r;pos=k;render(m)
+ })
+ $('book').showModal()
+}
+$('browse').onclick=list
+let mode=-1,target=0,won=false,muted=false,ctx,audio,phrase=hello
+
+const synth=window.speechSynthesis
+let speechId=0,activeSpeech,watchdog
+function stop(){
+ speechId++;clearTimeout(watchdog);clearTimeout(advance)
+ synth?.cancel();audio?.pause();activeSpeech=null
+ $('rabbit').classList.remove('talk')
+}
+function say(s,preview=false){
+ stop()
+ const id=speechId,auto=won&&phrase===s&&praise.includes(s)&&!preview
+ let finished=false,attempt=0
+ const notice=$('voiceNotice')
+ notice.hidden=true
+ function finishSpeech(failed=false){
+ if(id!==speechId||finished)return
+ finished=true;clearTimeout(watchdog)
+ $('rabbit').classList.remove('talk')
+ if(failed){
+ notice.hidden=false
+ if(preview)$('status').textContent=notice.textContent
+ }
+ if(auto)advance=setTimeout(onward,muted||failed?2300:900)
+ }
+ if(muted&&!preview)return finishSpeech()
+ function begin(){if(id===speechId&&!finished)$('rabbit').classList.add('talk')}
+ function read(){
+ if(id!==speechId||finished)return
+ let voices=(synth?.getVoices()||[]).filter(v=>/^vi/i.test(v.lang))
+ if(!voices.length&&attempt++<15)return setTimeout(read,140)
+ let voice=voices.find(v=>/Hoài My|HoaiMy/i.test(v.name))||voices[0]
+ if(!voice)return finishSpeech(true)
+ let u=activeSpeech=new SpeechSynthesisUtterance(s)
+ u.voice=voice;u.lang='vi-VN';u.rate=.88;u.pitch=1.14
+ u.onstart=begin;u.onend=()=>finishSpeech();u.onerror=()=>finishSpeech(true)
+ synth.speak(u)
+ }
+ watchdog=setTimeout(()=>{if(id===speechId){finishSpeech(true);synth?.cancel()}},15000)
+ let data=localStorage.getItem('tho:'+s)
+ if(data){audio=new Audio(data);audio.onplaying=begin;audio.onended=()=>finishSpeech();audio.play().catch(read)}
+ else read()
+}
+synth?.getVoices()
+function tone(n){if(muted)return;ctx??=new AudioContext();let o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=n;o.connect(a);a.connect(ctx.destination);a.gain.value=.075;a.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.42);o.start();o.stop(ctx.currentTime+.45)}
+function volume(){$('sound').innerHTML=icon('M3 11H8L14 5V23L8 17H3Z'+(muted?'M19 11L25 17M25 11L19 17':'M19 10Q23 14 19 18M22 6Q30 14 22 22'))}
+volume();$('sound').onclick=()=>{muted=!muted;volume();say(phrase)}
+$('rabbit').onclick=$('bubble').onclick=()=>{tone(660);say(phrase)}
+
+function render(m=-1,quiet=false){
+clearTimeout(advance);mode=m;won=false;let home=m<0,item=home?null:rounds[m][round][pos]
+target=item?.answer
+if(!home)collect(item)
+phrase=home?hello:item.q
+const kind=item?.kind,count=kind==='count'||classic&&m===4
+let sample=home?'':kind==='pattern'?'<div class="pattern">'+item.seqIds.map(pic).join('')+' ?</div>':kind==='memory'||kind==='odd'||kind==='size'?'':count?'● '.repeat(target)+pic(item.id):pic(item.id)
+$('hint').innerHTML=home?'Xin chào, mình là Thỏ Bông!':item.riddle?'Thỏ đố bé…':sample
+$('title').textContent=phrase
+if(!home)$('hint').insertAdjacentHTML('afterbegin','<span>Vòng '+(round+1)+'/'+rounds[m].length+' · Câu '+(pos+1)+'/4</span>')
+let order=home?range(0,6):item.pool?shuffle(item.pool):shuffle([target,...shuffle(groups[m].filter(i=>i!==target)).slice(0,2)])
+let label=i=>home?names[i]:kind==='size'?['','nhỏ','vừa','to'][i]:count?nums[i]+' '+counted(item.id):labels[i]
+$('tiles').className=home?'menu':kind||''
+$('tiles').innerHTML=order.map(i=>'<button class="tile '+(home?'':'play')+'" style="--bg:'+(home?bg[i]:'#fffdf6')+'" aria-label="'+label(i)+'"><div class="art">'+(count?seq(i,()=>pic(item.id)):kind==='size'?'<div class="scale s'+i+'">'+pic(item.id)+'</div>':pic(home?covers[i]:i))+'</div>'+(home?'<span>'+names[i]+'</span><small>'+rounds[i].filter(rs=>rs.every(x=>state.seen.includes(x.q))).length+' / '+rounds[i].length+' vòng</small>':'')+'</button>').join('')
+$('actions').innerHTML=home?'<button id="village" onclick="location.href=&quot;world.html&quot;">🌳 Làng Thỏ Bông</button><button id="mix">▶ Chơi nhiều chủ đề</button>':'<button id="back">⌂ Về vườn</button>'+(item.riddle?'<button id="help">Gợi ý</button>':'')+'<button id="next">Đổi câu ↻</button>'
+if(home){
+ if(!classic){
+ $('actions').insertAdjacentHTML('afterbegin','<button id="stickers">Sổ hình</button>')
+ $('stickers').onclick=album
+ }
+ $('mix').onclick=()=>start(0,true)
+ $('actions').insertAdjacentHTML('beforeend','<button id="switch">'+(classic?'Khám phá':'Ôn lại')+'</button>')
+ $('switch').onclick=()=>location.search=classic?'':'?review'
+}
+let openCard=null,locked=false,pairs=0
+if(kind==='memory')Array.from($('tiles').children).forEach((card,j)=>{card.classList.add('hiddenCard');card.setAttribute('aria-label','Thẻ '+(j+1))})
+if(!home){$('back').onclick=()=>render();$('next').onclick=onward;if(item.riddle)$('help').onclick=()=>{$('hint').innerHTML=sample;say(labels[item.id])}}
+Array.from($('tiles').children).forEach((b,j)=>b.onclick=()=>{
+let i=order[j];tone([523,659,784][j%3]);if(home)return start(i)
+b.animate([{scale:1},{scale:1.06},{scale:1}],300)
+if(won)return
+if(kind==='memory'){
+ if(locked||!b.classList.contains('hiddenCard'))return
+ b.classList.remove('hiddenCard');b.setAttribute('aria-label',label(i))
+ if(!openCard){openCard={i,b,j};say(label(i));return}
+ let first=openCard;openCard=null
+ if(first.i!==i){
+ locked=true;say(label(i));setTimeout(()=>{for(let card of [first,{b,j}]){card.b.classList.add('hiddenCard');card.b.setAttribute('aria-label','Thẻ '+(card.j+1))}locked=false},1250);return
+ }
+ b.style.background=first.b.style.background='#d8ffce'
+ if(++pairs<2){say('Một cặp rồi!');return}
+}else if(i!==target){say(label(i));$('tiles').children[order.indexOf(target)].animate([{translate:'0'},{translate:'0 -12px'},{translate:'0'}],{duration:600,iterations:2});return}
+mark();won=true;if($('help'))$('help').hidden=true;phrase=praise[state.cheer++%praise.length];save();say(phrase);$('title').textContent=phrase;$('hint').textContent='Thỏ cảm ơn bé!';$('next').textContent='Chơi tiếp →';$('next').style.background='#ffe276';b.style.background='#d8ffce'
+let r=b.getBoundingClientRect();for(let k=0;k<12;k++){let star=document.createElement('i');star.onanimationend=()=>star.remove();star.textContent='✦';star.style.cssText='top:'+r.y+'px;left:'+(r.x+r.width/2)+'px;color:'+colors[k%3]+';--x:'+(Math.random()*240-120)+'px;animation-delay:'+k*25+'ms';document.body.append(star);setTimeout(()=>star.remove(),1400)}
+setTimeout(()=>tone(880),170)})
+if(!quiet)say(phrase)}
+$('brand').onclick=()=>render();render(-1,true)
+const lines=$('lines'),msg=$('status'),rec=$('record')
+;[hello,...decks.flat().map(x=>x.q),...praise,doneLine,...labels,'Một cặp rồi!',...decks[4].filter(x=>x.q.startsWith('Đâu là')).map(x=>x.q.slice(7,-1))].forEach(s=>lines.add(new Option(s,s)))
+function info(){msg.textContent=localStorage.getItem('tho:'+lines.value)?'Đã có bản thu. Thu lại sẽ thay bản cũ.':'Chưa thu câu này.'}
+lines.onchange=info;$('parent').onclick=()=>{clearTimeout(advance);stop();lines.value=phrase;info();$('panel').showModal()}
+$('listen').onclick=()=>say(lines.value,true)
+$('erase').onclick=()=>{localStorage.removeItem('tho:'+lines.value);info()}
+let recorder,stream,timer
+function finish(){clearTimeout(timer);if(recorder?.state==='recording')recorder.stop();stream?.getTracks().forEach(t=>t.stop());lines.disabled=$('listen').disabled=$('erase').disabled=false;rec.textContent='Thu âm'}
+$('closePanel').onclick=()=>$('panel').close();$('panel').onclose=()=>{finish();stop()}
+rec.onclick=async()=>{if(recorder?.state==='recording')return finish()
+try{stop();rec.disabled=true;stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!$('panel').open)return finish()
+let key='tho:'+lines.value;recorder=new MediaRecorder(stream);recorder.ondataavailable=ev=>{if(!ev.data.size)return;let f=new FileReader();f.onload=()=>{try{localStorage.setItem(key,f.result);info()}catch{msg.textContent='Bộ nhớ đầy. Hãy xóa bớt bản thu.'}};f.readAsDataURL(ev.data)}
+recorder.start();lines.disabled=$('listen').disabled=$('erase').disabled=true;rec.textContent='Dừng và lưu';msg.textContent='Đang thu, tối đa 6 giây…';timer=setTimeout(finish,6000)}catch{finish();msg.textContent='Không mở được mic. Hãy kiểm tra quyền micro của trình duyệt.'}finally{rec.disabled=false}}
+</script></html>
+
+
+
+

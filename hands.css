@@ -1,0 +1,40 @@
+[data-grab]{touch-action:none;cursor:grab;-webkit-user-drag:none}
+[data-grab] .pic{pointer-events:none}
+.holding{opacity:.42}
+.ghost{position:fixed;pointer-events:none;z-index:40;left:0;top:0;filter:drop-shadow(1px 8px 6px #4a2b224a);will-change:transform}
+.ghost .pic{width:100%;display:block}
+.aim{outline:4px dashed #fff6b9;outline-offset:4px;border-radius:25px}
+.aim.near{outline:6px solid #a1ff9c;box-shadow:0 0 22px 7px #fffaa5}
+#stage .rack{top:16%;left:5%;width:90%;gap:.8cqw}
+.rack .pic{width:9cqw}
+#cart{position:relative;background:#fff3ca;min-width:22%;padding:.1em .55em;flex-direction:row}
+#cart>.pic{width:10cqw}
+#cart .purchases{position:absolute;top:-8%;left:8%;width:84%;display:flex;justify-content:center}
+.purchases .pic{width:4cqw;margin:0 -.35cqw}
+#can{background:#d1fff8;flex-direction:row}
+#can .pic{width:10cqw}
+#stage .plate{position:absolute;left:26%;top:25%;width:48%;display:flex;justify-content:center;pointer-events:none}
+#stage .plate .pic{width:45%;animation:none;filter:drop-shadow(0 2px 2px #39251744)}
+#stage #dish.mix{width:33%;touch-action:none}
+#orbit{position:absolute;inset:6%;border-radius:50%;background:conic-gradient(#7bee98 var(--progress,0%),#fff9 0);mask:radial-gradient(closest-side,transparent 91%,black 92%);pointer-events:none}
+#stage #wand{position:absolute;width:49%;left:47%;top:0;pointer-events:none;transform-origin:20% 82%;filter:drop-shadow(2px 3px 2px #4c241951)}
+#wand .pic{width:100%}
+#stage #guest{left:71%;top:47%;width:23%}
+#stage #dish.finished{left:30%}
+#stage #friend.eating>.pic,#stage #guest.eating>.pic{animation:none}
+#stage .eating{pointer-events:none}
+#stage .bite{position:absolute;width:38%;aspect-ratio:1;transform-origin:50% 5%;left:42.5%;top:53%;pointer-events:none;filter:drop-shadow(0 2px 2px #6f231e4d)}
+#stage .bite .pic{width:100%;animation:none}
+.muzzle{position:absolute;left:52.5%;top:49%;width:18.5%;height:13%;background:radial-gradient(ellipse,#f5dbca 35%,#f7dfccaa 65%,transparent 74%);transform:rotate(-13deg);border-radius:50%;pointer-events:none}
+.muzzle em{position:absolute;left:18%;top:18%;width:64%;height:67%;background:radial-gradient(ellipse at 50% 110%,#ff8584 0 45%,#872f2b 50%,#501e16);border-radius:15% 15% 55% 55%;box-shadow:inset 0 1px 2px #541f22;transform-origin:top}
+#stage .hero.eating{filter:drop-shadow(0 4px 4px #80403147)}
+#stage #guest.eating{width:34%;left:53%}
+#stage .crumb{position:absolute;border-radius:50%;width:3%;aspect-ratio:1;left:61%;top:54%;background:#ff9c36}
+#stage .tools .used{background:#d3f7d4}
+@media(max-aspect-ratio:4/5){
+#stage .rack{top:23%;width:95%;left:2.5%}.rack .pic{width:16cqw}
+#cart>.pic,#can .pic{width:16cqw}.purchases .pic{width:7cqw}
+#stage #dish.mix{width:58%}#stage #guest{width:37%;left:73%}
+#stage #guest.eating{width:54%}#stage #dish.finished{left:26%}
+}
+@media(max-height:560px) and (orientation:landscape){#stage .rack{top:7%}#cart>.pic,#can .pic{width:8cqw}}

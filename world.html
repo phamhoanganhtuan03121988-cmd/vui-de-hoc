@@ -1,0 +1,71 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Làng Thỏ Bông</title><meta name="theme-color" content="#96d8e4"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script defer src="install.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at center,#fff5cc,#c2efda 65%,#96d8e4);color:#34405a;font:800 clamp(15px,2.2vmin,22px)/1.2 "Segoe UI",sans-serif;display:grid;place-items:center}
+main{width:min(98vw,113svh,1360px);padding:8px 0;display:grid;gap:1.2svh}
+header,footer,.line,button,a,.tag,.rack,.tools{display:flex;align-items:center;justify-content:center;gap:.6em}
+button,a,.tag{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;text-decoration:none;border:0;border-radius:24px;padding:.52em .84em;background:#fffcf0;box-shadow:0 4px #633a2d35,0 6px 12px #56311118;transition:translate .17s}
+button:hover,a:hover{translate:0 -3px}button:active,a:active{translate:0 2px}
+header{justify-content:space-between}header button,header a{min-height:48px;padding:.35em .64em}#speech{flex:1;min-height:58px;text-align:left;font-size:1.06em;line-height:1.15}
+.pic{display:inline-block;flex:none;width:var(--w,7vmin);aspect-ratio:1;background-repeat:no-repeat;background-size:400% 400%;clip-path:inset(1% round 10%);pointer-events:none}
+#speech .pic{width:clamp(39px,6vmin,70px)}#bag .pic{width:42px}
+#stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.52;background-size:100% 100%;background-position:center;border:5px solid ivory;border-radius:34px;box-shadow:0 8px 25px #39593630;container-type:inline-size}
+#stage>*{position:absolute}
+.plain,.spot{padding:0;background:none;box-shadow:none;filter:drop-shadow(0 5px 3px #512b1f30)}
+.spot{width:44%;height:44%;align-items:end;animation:arrive .38s ease-out both}
+.spot .tag{padding:.25em .8em .25em .32em;font-size:1.1em;border:3px solid white;background:#fff5d8;border-radius:50px;animation:float 3s ease-in-out infinite}
+.tag .pic{width:6cqw}.spot:hover .tag{background:#ffdf75}
+#bunny{width:13%;left:42%;top:34%;z-index:3;animation:hop 2.5s infinite;transform-origin:bottom}
+#bunny .pic{width:100%}
+.fly{pointer-events:none;animation:drift 13s ease-in-out infinite;z-index:4}
+.fly .pic{width:5cqw;animation:flutter .45s linear infinite alternate}
+.tools{bottom:4%;width:100%;gap:1.3cqw;z-index:3}
+.tools button,.choice{flex-direction:column;gap:3px;border:3px solid ivory;border-radius:20px;font-size:clamp(13px,2.2cqw,22px);padding:.36em .65em;min-width:12%}
+.tools .pic{width:7cqw}
+.gold,.selected{background:#ffdf70!important}
+.hero{left:50%;top:46%;transform:translate(-50%,-50%);width:31%}
+.hero .pic{width:100%;animation:hop 3s infinite;transform-origin:center bottom}
+.petList{top:3%;width:100%}.petList button{padding:5px;border-radius:50%;border:3px solid ivory}.petList .pic{width:7cqw}
+.plots{top:36%;left:6%;width:88%;height:37%;justify-content:space-evenly}
+.plot{width:30%;height:100%;flex-direction:column;gap:0;position:relative}
+.plot:before{content:'';width:84%;height:32%;position:absolute;bottom:18%;border-radius:50%;background:#4a241f80;box-shadow:inset 0 5px 12px #38181266}
+.plot .pic{width:15cqw;animation:grow .6s ease-out both;transform-origin:bottom}
+.plot .tag{position:relative;font-size:.86em;padding:.3em .7em}
+.plot .tag .pic{width:4cqw}
+.rack{width:96%;left:2%;top:29%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1cqw}
+.rack button{background:#fffaf0ee;padding:3px;flex-direction:column;gap:0;position:relative;border-radius:20px;font-size:clamp(12px,1.9cqw,21px)}
+.rack .pic{width:10cqw}.qty{background:#ffdf70;border-radius:30px;padding:.15em .5em;position:absolute;right:4%;top:4%}
+.recipe{width:96%;left:2%;top:34%;align-items:stretch}
+.recipe button{width:31%}.recipe .pic{width:17cqw}.recipe .line .pic{width:6cqw}
+#dish{top:48%;width:27%}
+#dish .pic{animation:float 2.5s infinite}
+#need{top:4%;left:50%;transform:translateX(-50%);font-size:.95em;cursor:default}
+#need .pic{width:6cqw}.dim{opacity:.48}
+#stage .action{animation:none}
+#stage .action .pic{animation:none}
+footer{min-height:48px;flex-wrap:wrap}footer button{padding:.4em .78em}footer .pic{width:clamp(28px,5vmin,50px)}
+dialog{width:min(93vw,640px);border:none;background:#fff9e8;border-radius:28px;padding:20px;color:inherit}dialog::backdrop{background:#24313e85}#items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}#items button{position:relative;flex-direction:column;font-size:.85em;padding:10px 2px}#items .pic{width:min(16vw,95px)}h2{margin:0;font-size:1.3em}
+.particle{pointer-events:none;position:fixed;z-index:10;left:0;top:0;filter:drop-shadow(0 3px 3px #54270f22)}
+.particle .pic{width:100%}
+@keyframes grow{from{transform:scale(.2)}70%{transform:scale(1.12)}}
+@keyframes arrive{from{opacity:0;transform:translateY(15px)}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes hop{35%,65%{transform:translateY(0)}45%{transform:translateY(-8%)}55%{transform:translateY(-2%)}}
+@keyframes flutter{to{transform:rotate(20deg) scaleX(.55)}}
+@keyframes drift{0%,100%{left:6%;top:38%}25%{left:35%;top:13%}50%{left:77%;top:40%}75%{left:49%;top:26%}}
+@media(max-aspect-ratio:4/5){main{width:98vw;gap:2svh}#stage{aspect-ratio:1/1.13;border-radius:25px;background-size:auto 100%}#stage.map{background-size:100% 100%;aspect-ratio:1/1.03}.spot .tag{font-size:14px;padding:4px 8px;gap:4px}.tag .pic,.tools .pic,#need .pic{width:10cqw}#bunny{width:20%;left:39%;top:33%}.fly .pic{width:8cqw}.hero{width:47%}.petList .pic{width:12cqw}.tools{gap:5px;flex-wrap:wrap}.tools button{padding:4px 6px;border-radius:15px}.plot .pic{width:23cqw}.plot .tag{padding:5px;font-size:12px}.plot .tag .pic{width:6cqw}.rack{top:27%;gap:6px}.rack button{min-height:22cqw;border-radius:14px}.rack .pic{width:16cqw}.recipe{gap:5px}.recipe button{padding:8px 2px;font-size:14px}.recipe .pic{width:25cqw}.recipe .line .pic{width:9cqw}#dish{width:40%}#need{width:max-content}footer{gap:6px}footer button{padding:8px;font-size:13px}header{gap:4px;flex-wrap:wrap}#speech{order:5;flex-basis:100%;font-size:17px}header button,header a{min-height:41px;font-size:14px}#bag .pic{width:29px}}
+@media(max-height:560px) and (orientation:landscape){main{width:108svh}header button,header a,#speech{min-height:30px;font-size:12px;padding:3px 8px}#speech .pic,#bag .pic,footer .pic{width:26px}footer{min-height:26px;font-size:12px}.spot .tag{font-size:13px}.tools button{font-size:11px;padding:2px 6px}#stage{border-width:3px}.rack button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.recipe button{width:23%}.recipe .pic{width:14cqw}.recipe .line .pic{width:6cqw}
+.spot{animation:none}.spot .tag{border-color:#fffcf1}
+@media(max-aspect-ratio:4/5){
+#stage.map{aspect-ratio:1.14}.recipe{display:grid;grid-template-columns:1fr 1fr;top:14%;gap:2cqw;justify-items:center;width:85%;left:7.5%}
+.recipe button{width:100%;padding:4px}.recipe .pic{width:23cqw}.recipe .line .pic{width:8cqw}
+}
+</style><link rel="stylesheet" href="hands.css">
+<link rel="stylesheet" href="care.css"><link rel="stylesheet" href="chef.css"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="market.css"><main><header><a href="index.html">‹ Vui để học</a><button id="speech" aria-live="polite"></button><button id="bag"></button><button id="sound" aria-label="Bật tắt tiếng">🔊</button></header><div id="stage"></div><footer id="links"></footer></main>
+<dialog id="basket"><div class="line"><h2>Giỏ của bé</h2><button onclick="basket.close()">Đóng</button></div><div id="items"></div><div class="line"><button onclick="basket.close();go(3)">Siêu thị</button><button class="gold" onclick="basket.close();go(2)">Vào bếp</button></div></dialog>
+<script src="world.js"></script><script src="care.js"></script><script src="chef.js"></script><script src="garden.js"></script><script src="market.js"></script><script src="hands.js"></script></html>
+
+
+

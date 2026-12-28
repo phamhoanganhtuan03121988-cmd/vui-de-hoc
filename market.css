@@ -1,0 +1,57 @@
+.market [data-shop]{touch-action:none;cursor:grab}
+.market .shopTitle{left:50%;top:3%;transform:translateX(-50%);display:flex;align-items:center;gap:1em;background:#fff9e8;border:3px solid white;border-radius:38px;padding:.3em .8em;white-space:nowrap;z-index:2;box-shadow:0 4px 10px #492e2338}
+.shopTitle button{padding:0;width:1.6em;height:1.6em;background:#ffdc67;font-size:1.3em}
+#goodsStrip{width:100%;height:36%;top:22%;display:flex}
+.goodsRow{flex:none;display:flex;width:100%;justify-content:space-evenly;align-items:end;padding:0 5%}
+#stage .grocery{position:relative;width:22%;flex-direction:column;gap:0;cursor:grab}
+.grocery .pic{width:16cqw;animation:float 3.5s infinite}
+.grocery:nth-child(2n) .pic{animation-delay:-1.6s}
+.grocery span,.counterLabel,#marketTalk:not(:empty){background:#fff6d8;padding:.25em .62em;border-radius:18px;white-space:nowrap;font-size:clamp(12px,1.9cqw,20px)}
+.stock{position:absolute;top:0;right:0;padding:.3em .6em;background:#ffda50;border:2px solid white;border-radius:25px}
+#trolley{width:23%;bottom:2%;left:17%}
+#trolley>.pic{width:100%}
+.cartGoods,.bagTop{display:flex;position:absolute;top:16%;width:78%;left:13%;justify-content:center;pointer-events:none}
+.cartGoods .pic,.bagTop .pic{width:36%;margin:0 -5%}
+#laneButtons{right:5%;bottom:5%;display:flex;flex-direction:column;gap:10px;align-items:center}
+#laneButtons .pic{width:6cqw}
+#laneButtons button{padding:.4em .72em}
+#laneButtons button:first-child:not(.gold){font-size:.84em}
+#counterTarget{width:32%;right:8%;top:47%;filter:drop-shadow(0 5px 3px #74350d38)}
+#counterTarget>.pic{width:100%;display:block}
+#counterTarget.station-home{animation:hop 3s infinite}
+.shopQueue{width:38%;left:6%;top:43%;height:49%;display:grid;grid-template-columns:1fr 1fr;gap:.5em;align-content:center;justify-items:center;padding:1em;background:#fff9dcde;border:4px solid white;border-radius:28px;box-shadow:0 6px 0 #8d57332b}
+.shopQueue.qa0,.shopQueue.qa1{grid-template-columns:1fr}
+.shopQueue button{position:relative;width:100%}
+.shopQueue .counterItem>.pic{width:min(100%,13cqw)}
+.shopQueue.qa1 .counterItem>.pic,.shopQueue .coinSource>.pic{width:19cqw}
+.shopQueue .coinSource{flex-direction:column}
+.fullBag>.pic{width:25cqw}
+.codeSticker{position:absolute;width:50%;bottom:2%;left:25%;pointer-events:none}
+.codeSticker .pic{width:100%;display:block}
+.counterLabel{left:25%;top:35%;transform:translateX(-50%)}
+.shopMeter{width:15cqw;border-radius:30px;height:12px;background:#e2e8de;overflow:hidden}
+.shopMeter b{display:block;height:100%;background:#5ec685}
+.cashier{right:12%;top:12%;width:22%;animation:float 3s infinite}
+.cashier .pic{width:100%}
+.shopBack{left:4%;top:16%;font-size:.85em}
+.beam{position:absolute;left:20%;top:48%;width:60%;height:4px;background:#ff5555;box-shadow:0 0 14px red;animation:beam 1.3s infinite alternate}
+.scanned .beam{background:#91ffae;box-shadow:0 0 25px lime}
+.onScale{position:absolute;top:-28%;width:49%;left:25%}
+.onScale>.pic{width:100%}
+#marketTalk{top:29%;left:50%;transform:translateX(-50%);z-index:5}
+@keyframes beam{to{translate:0 -3cqw}}
+@media(max-aspect-ratio:4/5){
+#stage.market:has(#goodsStrip){background-size:100% 100%}
+.market .shopTitle{top:5%;gap:.7em}.grocery .pic{width:21cqw}.grocery span{padding:5px 4px;font-size:12px}
+#stage .grocery{width:25%}.goodsRow{padding:0 2%}
+#trolley{width:37%;left:8%;bottom:4%}
+#laneButtons{bottom:7%;right:4%}#laneButtons .pic{width:10cqw}
+.shopQueue{width:44%;left:3%;gap:5px;padding:6px;height:43%}
+.shopQueue .counterItem>.pic{width:100%}.shopQueue.qa1 .counterItem>.pic,.shopQueue .coinSource>.pic,.fullBag>.pic{width:31cqw}
+#counterTarget{width:42%;right:4%;top:48%}.cashier{width:29%;top:19%;right:10%}
+.shopBack{top:19%}.counterLabel{top:34%}
+}
+@media(max-height:540px) and (orientation:landscape){
+.market .shopTitle{font-size:11px;top:1%;padding:3px 9px}.grocery span{font-size:10px}
+#laneButtons button{font-size:12px}.shopQueue{padding:3px;gap:2px}.shopBack{font-size:11px}
+}

@@ -1,0 +1,49 @@
+.chef [data-chef]{touch-action:none;cursor:grab;overflow:visible}
+#stage.chef .prop{position:absolute;width:34%;aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);display:block}
+#stage.chef .prop>.pic{display:block;width:100%}
+#stage.chef #chefLabel{top:4%;left:50%;transform:translateX(-50%);background:ivory;display:flex;align-items:center;padding:9px 17px;border-radius:40px;gap:12px;box-shadow:0 5px 12px #60320727;white-space:nowrap}
+#cookTrack{display:block;width:18cqw;height:13px;border-radius:20px;background:#d0ebe9;overflow:hidden}
+#cookTrack b{display:block;height:100%;background:#57c397;transition:width .2s}
+#stage.chef #sink,#stage.chef #board{width:40%}
+#stage.chef .prop span:not(.muzzle):not(.bite):not(.smile span){position:absolute;pointer-events:none}
+.chef .tap{top:-3%;left:62%;width:41%}
+#stage.chef .tap .pic,#stage.chef .produce .pic{width:100%}
+.chef .produce{left:30%;top:21%;width:40%;filter:drop-shadow(0 3px 2px #3d261746)}
+.chef .dirt{width:40%;height:28%;top:35%;left:30%;background:radial-gradient(circle at 30% 50%,#875028 6%,transparent 8%),radial-gradient(circle at 62% 78%,#945833 5%,transparent 7%),radial-gradient(circle at 66% 25%,#825527 4%,transparent 6%)}
+.rinseDrop{position:fixed;pointer-events:none;z-index:55;border-radius:50%;background:radial-gradient(circle at 30% 30%,white,#8ee9ffbb);width:14px;aspect-ratio:1;border:1px solid white}
+.chef #board .produce{left:14%;top:50%;transform:translateY(-50%)}
+.chef .guide{font-size:6cqw;font-weight:900;color:#fff;left:45%;top:23%;text-shadow:0 2px 5px #693e22;border-bottom:4px dashed white;animation:float 1s ease-in-out infinite}
+.chef .offcut{left:68%;top:36%;width:22%}
+#stage.chef .offcut .pic{width:100%}
+#stage.chef .tools .prop{position:relative;inset:auto;transform:none;width:10%;min-width:0;background:#fff9e7;border-radius:25%;padding:4px}
+#stage.chef .tools #blade,#stage.chef .tools #scoop{width:12%;border:3px solid #ffd76e}
+.chef .slot{width:10%;text-align:center;font-size:4cqw;color:#357756}
+.chef .cue{padding:10px 20px;border-radius:30px;background:ivory}
+#stage.chef #guest{top:48%;left:74%;width:34%}
+#stage.chef #source{left:26%;width:32%}
+#stage.chef #bowl{left:74%;width:31%}
+#stage.chef:has(#guest) #bowl{left:25%}
+.chef .fill{top:28%;left:13%;width:74%;display:flex;justify-content:center;flex-wrap:wrap}
+#stage.chef .fill .pic{width:30%;animation:grow .4s both}
+.ghost .spoonful{position:absolute;left:9%;top:59%;width:35%}
+.chef .steam{left:20%;top:17%;display:flex;gap:2cqw}
+.steam i{width:2cqw;height:9cqw;border-radius:50%;background:#fff9;filter:blur(5px);animation:vapor 2.2s infinite}
+.steam i:nth-child(2){animation-delay:-.7s}.steam i:nth-child(3){animation-delay:-1.4s}
+@keyframes vapor{from{translate:0 70%;opacity:0}45%{opacity:.9}to{translate:15% -40%;opacity:0}}
+@media(max-aspect-ratio:4/5){
+#stage.chef #sink,#stage.chef #board{width:73%}
+#stage.chef #cooker{width:58%}
+#stage.chef .tools .prop,#stage.chef .slot{width:17%}
+#stage.chef .tools #scoop,#stage.chef .tools #blade{width:22%}
+#stage.chef #guest{width:51%;left:73%}#stage.chef #source{width:46%}#stage.chef #bowl{width:44%}
+.chef .guide{font-size:12cqw}.chef .cue{padding:9px}
+.chef .steam{top:26%}
+}
+#stage.chef .produce .dirt{inset:0;width:100%;height:100%;background:radial-gradient(circle at 36% 61%,#8c5428 4%,transparent 5%),radial-gradient(circle at 49% 71%,#935830 3%,transparent 4%),radial-gradient(circle at 58% 48%,#804421 4%,transparent 5%)}
+.chef #bowl .fill:not(.level0){height:32%;border-radius:50%;align-items:center;flex-wrap:nowrap;box-shadow:inset 0 3px 6px #bc5d2222}
+.chef #bowl .meal0:not(.level0){background:radial-gradient(#ffdf72,#f7a22e)}
+.chef #bowl .meal1:not(.level0){background:radial-gradient(#ffb7c4,#fe849d)}
+#stage.chef #guest .bite{width:24%;margin-left:7%}
+#stage.chef #guest .bite .pic{width:100%}
+#stage.chef #board .guide{left:35%;top:26%}
+@media(max-height:560px) and (orientation:landscape){#stage.chef #sink,#stage.chef #board{width:34%}#stage.chef .tools #blade,#stage.chef .tools #scoop{width:10%}}
