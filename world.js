@@ -19,7 +19,7 @@ function tone(freq=550,delay=0){
  osc.frequency.value=freq;osc.connect(gain);gain.connect(ac.destination);gain.gain.setValueAtTime(.055,t);gain.gain.exponentialRampToValueAtTime(.001,t+.4);osc.start(t);osc.stop(t+.4)
 }
 function speak(text,quiet=false){
- voice=text;$('speech').innerHTML=pic(0)+'<span>'+text+'</span>'
+ voice=text;playerProfile.showSpeech(text)
  let s=window.speechSynthesis,id=++serial
  bunnyVoice.stop();s?.cancel();if(quiet||silent)return
  function read(k){
@@ -69,7 +69,7 @@ function draw(message='',quiet=false){stopCare();stopChef();stopGarden();stopMar
  let body='',note=''
  if(place===0){
  note='Bé muốn đi đâu cùng Thỏ Bông?'
- body=places.map((id,j)=>btn('go:'+id,'<span class="tag">'+pic(icons[id])+title[id]+'</span>','spot','style="left:'+(j%2?52:2)+'%;top:'+(j>1?51:1)+'%"')).join('')+btn('hello',pic(0),'plain','id="bunny" aria-label="Thỏ Bông"')
+ body=places.map((id,j)=>btn('go:'+id,'<span class="tag">'+pic(icons[id])+title[id]+'</span>','spot','style="left:'+(j%2?52:2)+'%;top:'+(j>1?51:1)+'%"')).join('')+btn('hello',playerProfile.face(),'plain','id="bunny" aria-label="Thỏ Bông"')
  }
  if(place===1){
  let p=state.pet,food=[57,59,57,60][p]
