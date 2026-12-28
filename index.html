@@ -58,12 +58,12 @@ main{gap:2.5vh;justify-content:center}
 .stickers button{font-size:14px;margin:0;color:#244565;background:#fff4da;align-content:start;padding:5px}
 .stickers .pic{width:90%}
 @media(max-width:650px){#mix{font-size:14px;padding:10px}#actions{flex-wrap:wrap}#actions button{font-size:14px;padding:10px 8px}.menu .art{height:min(11svh,24vw)}.stickers button{font-size:12px}#album{padding:12px}}
-#village{background:#b3f3b5}#actions{flex-wrap:wrap}</style>
+#village{background:#b3f3b5}#actions{flex-wrap:wrap}</style><link rel="stylesheet" href="islands.css">
 <svg id="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg>
 <header><button id="brand" aria-label="Về vườn"></button><nav><button id="browse" aria-label="Danh sách vòng chơi">☷ <span>Vòng chơi</span></button><button id="sound" aria-label="Âm thanh"></button><button id="parent" aria-label="Góc ba mẹ"></button></nav></header>
 <main><button hidden id="voiceNotice" onclick="say(phrase)">Chưa nghe được Thỏ? Kiểm tra âm lượng hoặc mở lại trò chơi để tải giọng Việt. Chạm để thử lại.</button><nav><button id="rabbit" aria-label="Nghe lại"></button><button id="bubble"><small id="hint"></small><h1 id="title" aria-live="polite"></h1></button></nav><section id="tiles"></section><footer id="actions"></footer></main>
 <dialog id="album"><button style="float:right" onclick="this.parentNode.close()">Đóng</button><h2>Sổ hình của bé</h2><p>Chạm vào hình để nghe Thỏ đọc tên.</p><div id="pages"></div></dialog><dialog id="book"><button style="float:right" onclick="this.parentNode.close()">Đóng</button><h2>25 vòng chơi</h2><p>Dấu ✓ là câu đã chơi hoặc bỏ qua. Chạm một câu để chơi từ đó.</p><div id="catalog"></div></dialog><dialog id="panel"><button style="float:right" id="closePanel">Đóng</button><h2>Góc ba mẹ</h2><button id="installGame" hidden>Cài Thỏ Bông</button><p id="offlineState">Mở đường dẫn web để cài ứng dụng.</p><p>Trên iPhone, mở bằng Safari, chọn Chia sẻ rồi chọn Thêm vào Màn hình chính. Trên Android, chọn Cài đặt ứng dụng trong trình đơn Chrome.</p><p>Để con tự chọn trò. Chạm Thỏ Bông để nghe lại. Thỏ tự đọc và khen bé bằng giọng Việt lưu cùng trò chơi. Đợi thông báo tải xong rồi hãy tắt mạng. Chọn ☷ để xem từng vòng. Mỗi vòng có 4 câu. Sau lời khen, Thỏ chuyển câu và nghỉ khi hết vòng. Khi con muốn nghỉ, hãy cùng tìm một món đồ ngoài đời giống hình vừa chơi.</p><p>Chọn một câu rồi thu giọng của ba mẹ. Bản thu lưu trong trình duyệt này và được ưu tiên hơn giọng đọc của máy.</p><select id="lines"></select><br><button id="record">Thu âm</button> <button id="listen">Nghe thử</button> <button id="erase">Xóa bản thu</button><p id="status"></p></dialog>
-<script src="viet.js"></script><script src="talk.js"></script><script src="names-vi.js"></script><script src="profile.js"></script><script>
+<script src="viet.js"></script><script src="route-vi.js"></script><script src="talk.js"></script><script src="names-vi.js"></script><script src="profile.js"></script><script>
 const $=id=>document.getElementById(id),svg=(s,v='0 0 260 210')=>'<svg viewBox="'+v+'" aria-hidden="true">'+s+'</svg>',e=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>',g=(s,x,y,k=1,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')">'+s+'</g>',p=(d,c='none',stroke='none',w=4)=>'<path d="'+d+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>',ink='#493748',face=e(-19,0,5,7,ink)+e(19,0,5,7,ink)+e(-29,11,9,5,'#ff968f')+e(29,11,9,5,'#ff968f')+p('M-7 7Q0 17 7 7','none',ink,3),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const cloud=p('M0 0a30 30 0 0 1 35-40a50 50 0 0 1 96 0Q190-48 180 0Z','#fffdf4')
 $('sky').innerHTML=g(cloud,70,270,1.25)+g(cloud,1140,330,.8)+g(cloud,930,135,.48)+g(e(0,0,55,55,'#ffda57')+face+seq(12,i=>g(p('M0 -69V-81','none','#ffda57',10),0,0,1,i*30)),1200,173)+p('M0 500Q300 370 740 660Q1230 370 1440 470V900H0Z','#9bdc93')+p('M0 600Q260 480 770 680Q1200 550 1440 610V900H0Z','#c5ed89')+p('M0 740Q470 640 850 740T1440 700V900H0Z','#a5df79')+seq(38,i=>g(seq(5,j=>g(e(0,-10,7,10,i%3?'#fffef0':'#ffaaa2'),0,0,1,j*72))+e(0,0,7,7,'#ffc648'),i*173%1440,740+i*79%160,.45+i%4*.24))
@@ -253,6 +253,7 @@ $('tiles').className=home?'menu':kind||''
 $('tiles').innerHTML=order.map(i=>'<button class="tile '+(home?'':'play')+'" style="--bg:'+(home?bg[i]:'#fffdf6')+'" aria-label="'+label(i)+'"><div class="art">'+(count?seq(i,()=>pic(item.id)):kind==='size'?'<div class="scale s'+i+'">'+pic(item.id)+'</div>':pic(home?covers[i]:i))+'</div>'+(home?'<span>'+names[i]+'</span><small>'+rounds[i].filter(rs=>rs.every(x=>state.seen.includes(x.q))).length+' / '+rounds[i].length+' vòng</small>':'')+'</button>').join('')
 $('actions').innerHTML=home?'<button id="village" onclick="location.href=&quot;world.html&quot;">🌳 Làng Thỏ Bông</button><button id="mix">▶ Chơi nhiều chủ đề</button>':'<button id="back">⌂ Về vườn</button>'+(item.riddle?'<button id="help">Gợi ý</button>':'')+'<button id="next">Đổi câu ↻</button>'
 if(home){
+ $('actions').insertAdjacentHTML('afterbegin','<button id="journeyBtn" onclick="openIslands()">🗺️ Hành trình · '+(window.tripCount?.()||0)+'/80</button>')
  if(!classic){
  $('actions').insertAdjacentHTML('afterbegin','<button id="stickers">Sổ hình</button>')
  $('stickers').onclick=album
@@ -297,7 +298,7 @@ rec.onclick=async()=>{if(recorder?.state==='recording')return finish()
 try{stop();rec.disabled=true;stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!$('panel').open)return finish()
 let key='tho:'+lines.value;recorder=new MediaRecorder(stream);recorder.ondataavailable=ev=>{if(!ev.data.size)return;let f=new FileReader();f.onload=()=>{try{localStorage.setItem(key,f.result);info()}catch{msg.textContent='Bộ nhớ đầy. Hãy xóa bớt bản thu.'}};f.readAsDataURL(ev.data)}
 recorder.start();lines.disabled=$('listen').disabled=$('erase').disabled=true;rec.textContent='Dừng và lưu';msg.textContent='Đang thu, tối đa 6 giây…';timer=setTimeout(finish,6000)}catch{finish();msg.textContent='Không mở được mic. Hãy kiểm tra quyền micro của trình duyệt.'}finally{rec.disabled=false}}
-</script></html>
+</script><script src="islands.js"></script></html>
 
 
 

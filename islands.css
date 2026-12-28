@@ -1,0 +1,66 @@
+#journeyBtn{background:#5844a2;color:white;box-shadow:0 5px #392c75;padding:12px 20px}
+#trip{width:min(940px,97vw);max-width:97vw;max-height:96dvh;padding:clamp(10px,2vmin,24px);background:radial-gradient(ellipse at 5% 0,#fffbed,transparent 55%),linear-gradient(#c4f4ff,#86d9e7);border:4px solid #fff;border-radius:32px;color:#254563;text-align:center;overscroll-behavior:contain;box-shadow:0 18px 70px #13446455}
+#trip button{font-weight:800;line-height:1.18;touch-action:manipulation;cursor:pointer;border:0;padding:9px 14px;background:#fffdf6;border-radius:19px;box-shadow:0 4px #23587742;margin:0;color:#254563}
+#trip button:active{transform:translateY(2px)}
+.rnav,.rbar,#rPrompt,#rSample,.dots{display:flex;align-items:center;justify-content:center;gap:10px}
+.rnav,.rbar{justify-content:space-between}
+.rnav{font-size:clamp(15px,2.6vmin,24px)}
+#trip .rnav button{font-size:26px;line-height:1;width:46px;padding:8px}
+.islands,.footpath,#rChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.8vmin,20px);align-items:stretch;margin:2.4vmin auto}
+#trip .islands button,#trip .footpath button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;position:relative;border:3px solid #fff;font-size:clamp(13px,2vmin,18px);padding:8px 3px}
+#trip .islands button{background:linear-gradient(165deg,#ffffff99,transparent 60%),var(--land);border-radius:38% 38% 23px 23px/25% 25% 23px 23px;box-shadow:0 6px #3e829959}
+.islands button>b:first-child{position:absolute;left:6%;top:6%;border-radius:50%;width:26px;line-height:26px;background:white}
+#trip .pic{display:block;flex:none;height:auto;width:100%;aspect-ratio:1;pointer-events:none}
+#trip .islands .pic{width:min(14vh,13vw,145px);animation:isle 3s ease-in-out infinite}
+#trip .islands button:nth-child(even) .pic{animation-delay:-1.4s}
+#trip small{font-size:13px}
+#trip .footpath{grid-template-columns:repeat(5,1fr)}
+#trip .footpath .pic{width:min(13vh,10vw,120px)}
+#trip .footpath button.earned{background:#d8ffce}
+#trip .footpath button.current{background:#ffe279;box-shadow:0 0 0 4px #efac49}
+#trip .sail{background:#ffde63;box-shadow:0 5px #d99236;font-size:clamp(16px,2.3vmin,21px);padding:13px 20px;margin:7px}
+.dots{margin:5px 0}
+.dots i{width:22px;height:8px;border-radius:10px;background:#fff}
+.dots i.got{background:#19835f}
+.dots i.here{background:#ffad34}
+#trip #rPrompt{margin:1.2vmin auto;font-size:clamp(16px,2.6vmin,24px);padding:7px 13px}
+#trip #rPrompt .pic{width:clamp(38px,7vh,68px)}
+#trip #rSample{font-size:clamp(30px,7vmin,66px);padding:4px;margin:1.4vmin auto;gap:4px;border-radius:24px;background:#ffffff73}
+#trip #rSample[hidden]{display:none}
+#trip #rSample .pic,#trip #rSample b{width:min(14vw,13vh,125px);text-align:center}
+#trip .shadow .pic{filter:brightness(0) opacity(.85)}
+#rChoices{width:min(100%,740px);grid-template-columns:repeat(3,1fr)}
+#rChoices.c2,#rChoices.c4{grid-template-columns:repeat(2,1fr)}
+#rChoices.c2{max-width:520px}
+#rChoices.c4{max-width:460px}
+#rChoices.tall{grid-template-columns:1fr;max-width:210px}
+#trip #rChoices button{width:100%;height:clamp(90px,26vmin,220px);display:grid;place-items:center;position:relative;padding:5px;touch-action:none;overflow:hidden;min-width:0;grid-template-columns:100%;grid-template-rows:100%}
+#trip #rChoices:is(.tall,.c4,.c6) button{height:clamp(76px,17vh,170px)}
+#trip #rChoices button>*{max-height:100%;min-height:0;display:grid;place-items:center;aspect-ratio:1;width:auto;max-width:100%}
+#trip #rChoices button>.pic{height:100%;max-height:100%;width:auto;max-width:100%;align-self:center;aspect-ratio:1}
+#trip #rChoices button{container-type:size}
+#trip #rChoices button>.pic,#trip #rChoices button>.heap{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+#trip #rChoices button>span:not(.heap){max-width:min(100cqw,100cqh)}
+#trip #rChoices button>.heap{grid-template-columns:repeat(2,1fr);align-content:center;justify-content:center;gap:0}
+#trip #rChoices button>.heap.n5{grid-template-columns:repeat(3,1fr)}
+#trip #rChoices button>.heap.n1{grid-template-columns:55%}
+#trip #rChoices button.cover{background:repeating-linear-gradient(45deg,#8072d7,#8072d7 12px,#8b7de1 12px,#8b7de1 24px);border:4px solid white}
+#trip #rChoices button.cover>*{visibility:hidden}
+#trip #rChoices button.cover:after{content:'?';font-size:48px;color:white;position:absolute}
+#trip #rChoices button:disabled{opacity:1;background:#c5f8c8}
+#trip #rChoices button:disabled:after{content:'✓';position:absolute;top:4px;right:5px;color:white;background:#16855b;border-radius:100%;width:26px;line-height:26px}
+#trip .carry{position:fixed;width:90px;z-index:3;opacity:.9;transform:translate(-50%,-50%);pointer-events:none}
+#trip .celebrate button:disabled{animation:isle .42s ease 3}
+#trip .trophy .pic{width:min(34vw,26vh);margin:auto;animation:isle 2s infinite}
+.trophy>div{font-size:56px}.trophy h2,.trophy p{margin:10px}
+@keyframes isle{50%{transform:translateY(-4px) rotate(3deg)}}
+@media(max-width:610px){.islands{grid-template-columns:repeat(2,1fr)}#trip .islands .pic{width:min(9vh,18vw)}#trip .footpath{grid-template-columns:repeat(2,1fr)}#trip .footpath .pic{width:min(8vh,16vw)}#trip #rChoices button{height:32vw}#trip .rbar button{font-size:14px}#trip .rnav{gap:4px}}
+@media(max-height:500px) and (orientation:landscape){#trip{padding:6px}#trip .rnav button{padding:4px}#trip #rPrompt{font-size:15px;padding:4px;margin:auto}#trip #rPrompt .pic{width:30px}#trip .rbar button{padding:6px}#trip #rChoices button{height:29vh}#trip #rChoices:is(.tall,.c4,.c6) button{height:18vh}#trip #rSample .pic{width:11vh}#trip .islands .pic{width:10vh}#trip .islands button{padding:3px}#trip .sail{padding:8px}#trip .rnav{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#trip *{animation:none!important}}
+
+#trip #rChoices button>span:not(.heap){width:var(--sz);height:auto}
+#trip #rChoices button>span[style*="41%"]{max-width:41cqh}
+#trip #rChoices button>span[style*="69%"]{max-width:69cqh}
+#trip .rbar button,#trip .rnav button,#trip #rPrompt{touch-action:manipulation}
+body:has(#trip[open]){overflow:hidden}
+@media(max-width:650px){#actions #journeyBtn{order:-2}#actions #village{order:-1}#actions{row-gap:12px;padding-bottom:18px}}
