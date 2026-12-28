@@ -91,6 +91,11 @@ const playerProfile=(()=>{
    <input type="file" hidden accept="image/jpeg,image/png,image/webp,image/heic,image/heif" id="playerFile">
    <label>Tên bé<input id="playerName" type="text" maxlength="20" autocomplete="off" placeholder="Ví dụ: Bắp"></label>
    <p id="playerSample"></p>
+   <label>Tốc độ đọc <select id="voicePace">
+    <option value="0.84">Chậm</option><option value="0.94">Vừa</option><option value="1">Tự nhiên</option>
+   </select></label>
+   <button id="samplePace">Nghe thử lời khen</button>
+   <br>
    <button id="listenName">Nghe Thỏ chào</button> <button id="recordName">Thu tên</button> <button id="eraseName">Bỏ bản thu tên</button>
    <p role="status" id="nameHint"></p>
    <button id="applyPlayer">Lưu thay đổi</button> <button id="resetPlayer">Về mặc định</button>
@@ -98,6 +103,17 @@ const playerProfile=(()=>{
    <p>Tên, bản thu và ảnh chỉ lưu trong trình duyệt này. Mọi người dùng chung trình duyệt đều nhìn thấy.</p>
   </section>`)
   const name=get('playerName'),file=get('playerFile'),msg=get('playerMsg'),apply=get('applyPlayer')
+  const pace=get('voicePace')
+  pace.value=String(bunnyVoice.pace())
+  get('samplePace').onclick=()=>{
+   if(name.disabled)return
+   stop()
+   bunnyVoice.play('Ôi, bé giỏi quá!',()=>{},()=>{},()=>{msg.textContent='Chưa nghe được. Hãy thử lại.'},null,{name:name.value.trim(),clip})
+  }
+  pace.onchange=()=>{
+   localStorage.setItem('bunny-pace',pace.value)
+   get('samplePace').click()
+  }
   let clip='',mic,session=0,limit
   const listenName=get('listenName'),recordName=get('recordName'),eraseName=get('eraseName'),hint=get('nameHint')
   function status(){
@@ -187,7 +203,7 @@ const playerProfile=(()=>{
    stop();savePlayer({name:name.value.trim(),photo:draft,clip})
    if(data.name&&method(data.name,data.clip))listenName.click()
   }
-  get('resetPlayer').onclick=()=>{stop();savePlayer({name:'',photo:''})}
+  get('resetPlayer').onclick=()=>{stop();localStorage.removeItem('bunny-pace');pace.value='0.94';savePlayer({name:'',photo:''})}
  }
  window.addEventListener('DOMContentLoaded',editor)
  window.addEventListener('pageshow',()=>{load();refresh()})

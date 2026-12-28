@@ -1,6 +1,10 @@
 // Reuse a single media element so a child's first tap unlocks subsequent prompts on mobile.
 const bunnyVoice=(()=>{
  const player=new Audio()
+ function pace(){
+  const v=Number(localStorage.getItem('bunny-pace'))
+  return [.84,.94,1].includes(v)?v:.94
+ }
  let greeted=false,token=0
  function stop(){
   ++token
@@ -42,12 +46,12 @@ const bunnyVoice=(()=>{
    player.onended=next
    player.src=src
    player.preservesPitch=true
-   player.playbackRate=recording||!src.startsWith('data:audio/mpeg;')?1:custom && queue.length>=5 ? .94 : .86
+   player.playbackRate=recording||!src.startsWith('data:audio/mpeg;')?1:pace()
    player.play().catch(fail)
   }
   if(custom?.spoken){
    const u=new SpeechSynthesisUtterance(custom.spoken)
-   u.lang='vi-VN';u.voice=local();u.rate=.94
+   u.lang='vi-VN';u.voice=local();u.rate=pace()
    u.onstart=start;u.onend=()=>{if(current===token)end()};u.onerror=fail
    speechSynthesis.speak(u)
   }else next()
@@ -55,6 +59,6 @@ const bunnyVoice=(()=>{
  function local(){
   return window.speechSynthesis?.getVoices().find(v=>/^vi(-|_|$)/i.test(v.lang)&&v.localService)
  }
- return {stop,play,local}
+ return {stop,play,local,pace}
 })()
 

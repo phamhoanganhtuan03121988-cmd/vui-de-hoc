@@ -222,7 +222,7 @@ function say(s,preview=false){
  if(!voice&&attempt++<8)return setTimeout(read,150)
  if(!voice)return finishSpeech(true)
  let u=activeSpeech=new SpeechSynthesisUtterance(s)
- u.voice=voice;u.lang='vi-VN';u.rate=.95;u.pitch=1
+ u.voice=voice;u.lang='vi-VN';u.rate=bunnyVoice.pace();u.pitch=1
  u.onstart=begin;u.onend=()=>finishSpeech();u.onerror=()=>finishSpeech(true)
  synth.speak(u)
  }
@@ -231,10 +231,10 @@ function say(s,preview=false){
  bunnyVoice.play(s,begin,()=>finishSpeech(),read,data)
 }
 synth?.getVoices()
-function tone(n,gain=.075){if(muted)return;ctx??=new AudioContext();let o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=n;o.connect(a);a.connect(ctx.destination);a.gain.value=gain;a.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.42);o.start();o.stop(ctx.currentTime+.45)}
+function tone(n,gain=.026){if(muted)return;ctx??=new AudioContext();let o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=n;o.connect(a);a.connect(ctx.destination);a.gain.value=gain;a.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.42);o.start();o.stop(ctx.currentTime+.45)}
 function volume(){$('sound').innerHTML=icon('M3 11H8L14 5V23L8 17H3Z'+(muted?'M19 11L25 17M25 11L19 17':'M19 10Q23 14 19 18M22 6Q30 14 22 22'))}
 volume();$('sound').onclick=()=>{muted=!muted;volume();say(phrase)}
-$('rabbit').onclick=$('bubble').onclick=()=>{tone(660);say(phrase)}
+$('rabbit').onclick=$('bubble').onclick=()=>{say(phrase)}
 
 function render(m=-1,quiet=false){
 clearTimeout(advance);mode=m;won=false;let home=m<0,item=home?null:rounds[m][round][pos]

@@ -16,7 +16,7 @@ function tone(freq=550,delay=0){
  if(silent||!window.AudioContext)return
  ac??=new AudioContext()
  const osc=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime+delay
- osc.frequency.value=freq;osc.connect(gain);gain.connect(ac.destination);gain.gain.setValueAtTime(.055,t);gain.gain.exponentialRampToValueAtTime(.001,t+.4);osc.start(t);osc.stop(t+.4)
+ osc.frequency.value=freq;osc.connect(gain);gain.connect(ac.destination);gain.gain.setValueAtTime(.024,t);gain.gain.exponentialRampToValueAtTime(.001,t+.4);osc.start(t);osc.stop(t+.4)
 }
 function speak(text,quiet=false){
  voice=text;playerProfile.showSpeech(text)
@@ -27,7 +27,7 @@ function speak(text,quiet=false){
  let v=bunnyVoice.local()
  if(!v&&k<12)return setTimeout(()=>read(k+1),160)
  if(!v){$('sound').textContent='🔈?';return}
- let u=new SpeechSynthesisUtterance(text);u.voice=v;u.rate=.95;u.pitch=1;u.lang='vi-VN'
+ let u=new SpeechSynthesisUtterance(text);u.voice=v;u.rate=bunnyVoice.pace();u.pitch=1;u.lang='vi-VN'
  u.onerror=()=>{if(serial===id)$('sound').textContent='🔈?'}
  u.onstart=()=>{if(serial===id)$('sound').textContent='🔊'}
  s.speak(u)
