@@ -253,7 +253,7 @@ $('tiles').className=home?'menu':kind||''
 $('tiles').innerHTML=order.map(i=>'<button class="tile '+(home?'':'play')+'" style="--bg:'+(home?bg[i]:'#fffdf6')+'" aria-label="'+label(i)+'"><div class="art">'+(count?seq(i,()=>pic(item.id)):kind==='size'?'<div class="scale s'+i+'">'+pic(item.id)+'</div>':pic(home?covers[i]:i))+'</div>'+(home?'<span>'+names[i]+'</span><small>'+rounds[i].filter(rs=>rs.every(x=>state.seen.includes(x.q))).length+' / '+rounds[i].length+' vòng</small>':'')+'</button>').join('')
 $('actions').innerHTML=home?'<button id="village" onclick="location.href=&quot;world.html&quot;">🌳 Làng Thỏ Bông</button><button id="mix">▶ Chơi nhiều chủ đề</button>':'<button id="back">⌂ Về vườn</button>'+(item.riddle?'<button id="help">Gợi ý</button>':'')+'<button id="next">Đổi câu ↻</button>'
 if(home){
- $('actions').insertAdjacentHTML('afterbegin','<button id="journeyBtn" onclick="openIslands()">🗺️ Hành trình · '+(window.tripCount?.()||0)+'/80</button>')
+ $('actions').insertAdjacentHTML('afterbegin','<button id="journeyBtn" onclick="openIslands()">🗺️ Hành trình · '+(window.tripCount?.()||0)+'/100</button>')
  if(!classic){
  $('actions').insertAdjacentHTML('afterbegin','<button id="stickers">Sổ hình</button>')
  $('stickers').onclick=album
@@ -298,7 +298,7 @@ rec.onclick=async()=>{if(recorder?.state==='recording')return finish()
 try{stop();rec.disabled=true;stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!$('panel').open)return finish()
 let key='tho:'+lines.value;recorder=new MediaRecorder(stream);recorder.ondataavailable=ev=>{if(!ev.data.size)return;let f=new FileReader();f.onload=()=>{try{localStorage.setItem(key,f.result);info()}catch{msg.textContent='Bộ nhớ đầy. Hãy xóa bớt bản thu.'}};f.readAsDataURL(ev.data)}
 recorder.start();lines.disabled=$('listen').disabled=$('erase').disabled=true;rec.textContent='Dừng và lưu';msg.textContent='Đang thu, tối đa 6 giây…';timer=setTimeout(finish,6000)}catch{finish();msg.textContent='Không mở được mic. Hãy kiểm tra quyền micro của trình duyệt.'}finally{rec.disabled=false}}
-</script><script src="isle-vi.js"></script><script src="games-vi.js"></script><script src="islands.js"></script></html>
+</script><script src="isle-vi.js"></script><script src="games-vi.js"></script><script src="studio-vi.js"></script><script src="islands.js"></script></html>
 
 
 

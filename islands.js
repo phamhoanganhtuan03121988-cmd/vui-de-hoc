@@ -77,7 +77,7 @@ function speakTrip(lines,cb){
 }
 function shell(title,body,back){
  halt()
- delete D.dataset.isle;delete D.dataset.view;D.innerHTML='<div class="rnav"><button id="rBack" aria-label="Quay lại">‹</button><strong>'+title+'</strong><button id="rHome" aria-label="Về vườn">⌂</button></div>'+body
+ delete D.dataset.room;delete D.dataset.isle;delete D.dataset.view;D.innerHTML='<div class="rnav"><button id="rBack" aria-label="Quay lại">‹</button><strong>'+title+'</strong><button id="rHome" aria-label="Về vườn">⌂</button></div>'+body
  $('rHome').onclick=()=>D.close();$('rBack').onclick=back;D.scrollTop=0
 }
 const finds=Object.keys(window.isleWords)
@@ -103,13 +103,169 @@ function burst(b){
   p.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.5)'},{opacity:1,offset:.5},{opacity:0,transform:'translate('+Math.cos(t)*70+'px,'+(Math.sin(t)*70-28)+'px) scale(1.5)'}],{duration:720,easing:'ease-out'}).onfinish=()=>p.remove()
  }
 }
+const rooms=['Phòng khám','Xưởng nam châm'],voice=Object.keys(window.studioWords)
+progress.studio??={}
+const roomCount=r=>range(10*r,10).filter(j=>progress.studio[j]).length
+const journeyCount=()=>totalStars()+roomCount(0)+roomCount(1)
+const patients=['🐻','🐰','🐱','🐶','🐼','🐯','🐹','🐨','🦊','🐷']
+const cases=[[2,4,3],[3,6,7],[4,5,2],[13,6,7],[2,3,6],[3,4,5,7],[2,13,6,7],[4,3,2,7],[3,2,4,5,6],[4,5,2,13,7]]
+const toolsFor={2:'🩺',3:'🌡️',4:'🧽',5:'🩹',6:'🥛',7:'🛌',13:'🪥'}
+const models=[
+ ['Nhà nhỏ',' ▲ ',' ■ '],['Thuyền',' ▲ ','◣■◢'],['Cây thông',' ▲ ','◢■◣',' ■ '],
+ ['Tên lửa',' ▲ ',' ■ ','◢■◣',' ▼ '],['Cá con',' ▲  ','◢■■◀',' ▼  '],
+ ['Cầu vòm','◢■■◣','■  ■'],['Bướm','◣ ◢','■■■','◤ ◥'],
+ ['Rô bốt',' ■■ ','◢■■◣',' ■■ ',' ◢◣ '],['Lâu đài','▲  ▲','■▲▲■','■■■■','■  ■'],
+ ['Tàu hỏa',' ▲   ',' ■  ■','■■■■◣',' ▼ ▼ ']]
+const pieces=['■','▲','◢','◣','▼','◤','◥','◀']
+const paths=['4,4 96,4 96,96 4,96','50,5 96,95 4,95','96,4 96,96 4,96','4,4 96,96 4,96','4,4 96,4 50,95','4,4 96,4 4,96','4,4 96,4 96,96','96,4 96,96 4,50']
+function tile(s){
+ const j=pieces.indexOf(s),p=paths[j]
+ return '<svg viewBox="0 0 100 100" style="color:'+['#11a8bf','#ff647a','#f6a523','#9959e1','#39b987','#e94992','#568afa','#e26738'][j]+'"><polygon points="'+p+'" fill="currentColor" fill-opacity=".65" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><polygon points="'+p+'" fill="none" stroke="white" stroke-width="3" transform="translate(11 11) scale(.78)"/></svg>'
+}
+function studioLinks(){
+ const el=document.createElement('div')
+ el.className='studioLinks'
+ rooms.forEach((name,r)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span>'+(r?'🧲':'🩺')+'</span>'+name+'<small>'+roomCount(r)+'/10 ⭐</small>'
+  b.onclick=()=>lobby(r);el.append(b)
+ })
+ D.querySelector('.islands').before(el)
+}
+function lobby(r){
+ shell(rooms[r]+' · '+roomCount(r)+'/10 ⭐','<div class="studioGrid"></div>',atlas)
+ D.dataset.view='lobby'
+ const grid=D.querySelector('.studioGrid')
+ range(0,r?11:10).forEach(n=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span>'+(r?(n===10?'🎨':['🏠','⛵','🌲','🚀','🐟','🌉','🦋','🤖','🏰','🚂'][n]):patients[n])+'</span>'+(n===10?'Tự do':(progress.studio[r*10+n]?'⭐ ':'')+(n+1)+' · '+(r?models[n][0]:cases[n].map(k=>toolsFor[k]).join('')))
+  b.onclick=()=>studio(r,n);grid.append(b)
+ })
+ speakTrip([voice[r]])
+}
+function studio(r,n){
+ const free=n===10
+ shell(r?(free?'Ghép tự do':models[n][0]):'Bác sĩ nhí · '+(n+1),'<div id="bench"><div id="mat"></div><div id="tray"></div></div><div id="gamebar"><button id="tell"></button><button id="again">↻</button></div>',()=>lobby(r))
+ D.dataset.view='games';D.dataset.room=r
+ const mat=$('mat'),tray=$('tray'),tell=$('tell')
+ $('again').onclick=()=>studio(r,n)
+ function say(j){
+  tell.textContent='🔊 '+voice[j]
+  tell.onclick=()=>speakTrip([voice[j]])
+  tell.click()
+ }
+ function finish(){
+  progress.studio[10*r+n]=true;saveTrip()
+  burst(mat);say(r?(n?10:12):8)
+  const b=document.createElement('button')
+  b.id='nextToy';b.textContent=n===9?(r?'🎨 Tự do':'🧲 Lắp ráp'):'Tiếp →'
+  b.onclick=()=>n===9&&!r?lobby(1):studio(r,n+1)
+  $('gamebar').append(b)
+ }
+ let holding
+ function handle(art,label,onMove,onEnd){
+  const b=document.createElement('button')
+  b.innerHTML=art;b.setAttribute('aria-label',label);tray.append(b)
+  b.onpointerdown=e=>{
+   if(holding)return
+   e.preventDefault();b.setPointerCapture(e.pointerId)
+   const ghost=document.createElement('div')
+   ghost.innerHTML=art;ghost.className='carry';mat.append(ghost);holding=ghost
+   function track(ev,end){
+    if(holding!==ghost||ev.pointerId!==e.pointerId)return
+    const m=mat.getBoundingClientRect(),x=(ev.clientX-m.left)/m.width*100,y=(ev.clientY-m.top)/m.height*100
+    ghost.style.left=x+'%';ghost.style.top=y+'%'
+    if(end||onMove?.(x,y)){
+     ghost.remove();holding=null
+     if(ev.type!=='pointercancel'&&ev.type!=='lostpointercapture')onEnd(x,y)
+    }
+   }
+   b.onpointermove=a=>track(a,false)
+   b.onpointerup=b.onpointercancel=b.onlostpointercapture=a=>track(a,true)
+   track(e,false)
+  }
+ }
+ if(!r){
+  let step=0
+  mat.innerHTML='<div class="patient">'+patients[n]+'</div><div class="coat">💗</div><div class="result"></div>'
+  const result=mat.querySelector('.result')
+  function exam(){
+   const k=cases[n][step],rub=k===4||k===13
+   const [x,y,icon]=({2:[50,78,'💗'],3:[50,27,'💦'],4:[30,49,'🟤'],5:[72,51,'💥'],6:[50,55,'💧'],7:[50,77,'💤'],13:[50,55,'🦷']})[k]
+   let strokes=0,last=null
+   const mark=document.createElement('div')
+   mark.className='examSpot';mark.style.left=x+'%';mark.style.top=y+'%';mark.textContent=icon;mat.append(mark)
+   const near=(a,b)=>Math.hypot(a-x,b-y)<19
+   say(k)
+   handle(toolsFor[k],voice[k],(a,b)=>{
+    if(!near(a,b)){last=null;return}
+    if(!rub)return true
+    if(last)strokes+=Math.min(12,Math.hypot(a-last[0],b-last[1]))
+    last=[a,b];mark.style.opacity=Math.max(.25,1-strokes/50)
+    return strokes>=38
+   },(a,b)=>{
+    last=null
+    if(!near(a,b)||rub&&strokes<38)return
+    tray.replaceChildren();mark.remove();burst(mat)
+    result.textContent=({2:'💓',3:'✅',4:'✨',5:'🩹',6:'😋',7:'💤',13:'✨'})[k]
+    result.style.left=x+'%';result.style.top=y+'%'
+    if(k===7)mat.querySelector('.coat').classList.add('quilt')
+    mat.querySelector('.patient').animate([{rotate:'-7deg'},{rotate:'7deg'},{rotate:'0deg'}],{duration:550})
+    if(++step===cases[n].length){result.textContent=k===7?'💤':'💕';finish()}
+    else {tell.disabled=true;later(()=>{tell.disabled=false;result.textContent='';exam()},720)}
+   })
+  }
+  exam()
+ }else{
+  const rows=free?Array(5).fill('     '):models[n].slice(1)
+  const size=Math.max(3,rows.length,...rows.map(a=>a.length)),unit=92/size
+  let slots=[]
+  rows.forEach((row,j)=>[...row].forEach((s,h)=>{
+   if(!free&&s===' ')return
+   const a=document.createElement('div')
+   a.className='socket';a.dataset.shape=s
+   a.x=50+(h-(row.length-1)/2)*unit;a.y=50+(j-(rows.length-1)/2)*unit
+   a.style.cssText='width:'+unit+'%;left:'+a.x+'%;top:'+a.y+'%'
+   if(!free)a.innerHTML=tile(s)
+   mat.append(a);slots.push(a)
+  }))
+  const palette=free?pieces.slice(0,5):[...new Set(slots.map(a=>a.dataset.shape))]
+  const history=[]
+  function remember(){
+   progress.build=history.map(a=>[slots.indexOf(a),a.dataset.shape])
+   saveTrip()
+  }
+  if(free)for(const [pos,s] of progress.build||[]){
+   const a=slots[pos]
+   if(!a||a.filled||!palette.includes(s))continue
+   a.filled=true;a.dataset.shape=s;a.classList.add('locked');a.innerHTML=tile(s);history.push(a)
+  }
+  for(const s of palette){
+   handle(tile(s),'Mảnh '+s,null,(x,y)=>{
+    const dist=a=>Math.hypot(a.x-x,a.y-y)
+    const a=slots.filter(a=>!a.filled&&(free||a.dataset.shape===s)).sort((a,b)=>dist(a)-dist(b))[0]
+    if(!a||dist(a)>unit*(free?.75:1.05))return
+    a.filled=true;a.classList.add('locked');a.innerHTML=tile(s);history.push(a);if(free){a.dataset.shape=s;remember()}burst(a)
+    a.animate([{scale:1.22},{scale:1}],{duration:220})
+    if(!free&&history.length===slots.length){tray.replaceChildren();finish()}
+   })
+  }
+  if(free){
+   const undo=document.createElement('button');undo.textContent='↶'
+   undo.onclick=()=>{const a=history.pop();if(a){a.filled=false;a.classList.remove('locked');a.replaceChildren();remember()}}
+   tray.append(undo)
+  }
+  say(free?11:9)
+ }
+}
+
 function atlas(){
  const n=nextStage(progress.last)
- shell('Hành trình • '+totalStars()+'/80 ⭐','<div class="islands">'+icons.map((_,i)=>'<button data-land="'+i+'" style="'+themeStyle(i)+'"><div class="postcard">'+tokenArt(i*4)+'<b>'+(i+1)+'</b><small>'+countIsland(i)+'/10 ⭐</small></div><strong>'+Q[44+i]+'</strong></button>').join('')+'</div><div class="expedition"><button id="shelf">🎒 '+foundCount()+'/32</button><button class="sail" id="sail">▶ '+(totalStars()===80?'Chơi lại':'Đi tiếp')+' · '+Q[44+Math.floor(n/10)]+'</button></div>',()=>D.close())
- D.dataset.view='atlas'
+ shell('Hành trình • '+journeyCount()+'/100 ⭐','<div class="islands">'+icons.map((_,i)=>'<button data-land="'+i+'" style="'+themeStyle(i)+'"><div class="postcard">'+tokenArt(i*4)+'<b>'+(i+1)+'</b><small>'+countIsland(i)+'/10 ⭐</small></div><strong>'+Q[44+i]+'</strong></button>').join('')+'</div><div class="expedition"><button id="shelf">🎒 '+foundCount()+'/32</button><button class="sail" id="sail">▶ '+(totalStars()===80?'Chơi lại':'Đi tiếp')+' · '+Q[44+Math.floor(n/10)]+'</button></div>',()=>D.close())
+ D.dataset.view='atlas';studioLinks()
  D.querySelectorAll('[data-land]').forEach(b=>b.onclick=()=>land(+b.dataset.land))
  $('shelf').onclick=()=>journal(atlas)
- $('sail').onclick=()=>enter(n)
+ if(totalStars()===80&&journeyCount()<100){const r=roomCount(0)<10?0:1;$('sail').textContent='▶ '+rooms[r];$('sail').onclick=()=>lobby(r)}else $('sail').onclick=()=>enter(n)
  speakTrip([Q[0]])
 }
 function journal(back){
@@ -384,7 +540,7 @@ function reward(){
  let n=done?nextStage((stage+1)%80):stage
  if(done)progress.last=n
  saveTrip()
- shell(Q[44+i],'<div class="trophy"><div>'+(done?'⭐':'🐾')+'</div>'+tokenArt(i*4+stage%4)+'<h2>'+(full?'Đủ 80 sao rồi!':done?'Thêm một ngôi sao!':'Còn '+(4-stars(stage))+' thử thách')+'</h2><p>'+totalStars()+' / 80 ⭐</p></div><button class="sail" id="sail">'+(full?'Bản đồ':done?'Đi tiếp →':'Thử lại →')+'</button><button id="rAtlas">8 đảo</button>',()=>land(i))
+ shell(Q[44+i],'<div class="trophy"><div>'+(done?'⭐':'🐾')+'</div>'+tokenArt(i*4+stage%4)+'<h2>'+(full?'Đủ 80 sao trên 8 đảo!':done?'Thêm một ngôi sao!':'Còn '+(4-stars(stage))+' thử thách')+'</h2><p>'+journeyCount()+' / 100 ⭐</p></div><button class="sail" id="sail">'+(full?'Bản đồ':done?'Đi tiếp →':'Thử lại →')+'</button><button id="rAtlas">8 đảo</button>',()=>land(i))
  landscape(i,'prize')
  $('sail').onclick=()=>full?atlas():enter(n);$('rAtlas').onclick=atlas
  speakTrip([Q[full?35:!done?43:countIsland(i)===10?34:32]])
@@ -475,11 +631,12 @@ function question(){
  })
  prompt()
 }
-D.onclose=()=>{halt();if($('journeyBtn'))$('journeyBtn').textContent='🗺️ Hành trình · '+totalStars()+'/80'}
+D.onclose=()=>{halt();if($('journeyBtn'))$('journeyBtn').textContent='🗺️ Hành trình · '+journeyCount()+'/100'}
 window.openIslands=()=>{D.showModal();atlas()}
-window.tripCount=totalStars
-if($('journeyBtn'))$('journeyBtn').textContent='🗺️ Hành trình · '+totalStars()+'/80'
+window.tripCount=journeyCount
+if($('journeyBtn'))$('journeyBtn').textContent='🗺️ Hành trình · '+journeyCount()+'/100'
 })()
+
 
 
 

@@ -135,3 +135,28 @@
 @media(max-height:520px){#trip .toylist{top:44%}#trip .toylist button{padding:5px}#trip #gamebar button{padding:5px;font-size:13px}#yard{margin:3px 0}}
 @media(prefers-reduced-motion:reduce){.playtoy .trinket{animation:none!important}}
 
+
+#trip .studioLinks,#trip .studioGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+#trip .studioLinks button,#trip .studioGrid button{display:grid;place-items:center;padding:9px 3px;background:linear-gradient(145deg,#fff,#ffe1ca);font-size:clamp(13px,2vmin,20px)}
+#trip .studioLinks button:first-child{background:linear-gradient(145deg,#fff,#bbffe5)}
+.studioLinks span,.studioGrid span{font-size:clamp(32px,6vmin,65px)}
+#trip .studioGrid{grid-template-columns:repeat(auto-fit,minmax(min(145px,44%),1fr))}
+#trip[data-room="0"]{background:repeating-linear-gradient(90deg,#c9f6ee 0 44px,#d9faf5 44px 88px)}
+#trip[data-room="1"]{background:radial-gradient(#ffd493 2px,transparent 3px) 0 0/25px 25px,#fff2da}
+#bench{flex:1;position:relative;container-type:size;touch-action:none;user-select:none;min-height:0}
+#mat{position:absolute;left:50%;top:39%;translate:-50% -50%;width:min(96cqw,75cqh);aspect-ratio:1;container-type:inline-size;background:#ffffffbd;border:4px solid white;border-radius:12%;box-shadow:0 6px #354e7322}
+#tray{position:absolute;bottom:2%;left:0;right:0;display:flex;justify-content:center;gap:1%;height:18%;align-items:center}
+#trip #tray button{width:min(15cqw,16cqh);padding:3px;aspect-ratio:1;font-size:min(10cqw,11cqh);touch-action:none;cursor:grab;display:grid;place-items:center}
+#mat>*{position:absolute;translate:-50% -50%;line-height:1;left:50%}
+#mat .patient{font-size:66cqw;top:40%;z-index:1}
+.coat{width:64%;height:39%;top:77%;background:#7ccfea;border-radius:40% 40% 20% 20%;font-size:14cqw;padding-top:12%;box-sizing:border-box}
+.coat.quilt{background:repeating-linear-gradient(45deg,#ffabbd 0 16px,#ffe4ab 16px 31px);z-index:2;width:85%}
+.examSpot,.result,.carry{font-size:14cqw;z-index:3;pointer-events:none}
+.examSpot{border:3px dashed #ed6b57;background:#fffbdacc;border-radius:50%;padding:2%;animation:examPulse 1s infinite alternate}
+@keyframes examPulse{to{scale:1.15;box-shadow:0 0 12px gold}}
+#mat .carry{width:23%;font-size:21cqw;z-index:5;filter:drop-shadow(0 5px 4px #3456)}
+.socket{aspect-ratio:1;opacity:.35;outline:1px dashed #53472466}
+.socket.locked{opacity:1;outline:0;filter:drop-shadow(0 3px 1px #30586955)}
+#mat svg,#tray svg{display:block;width:100%;height:100%;pointer-events:none}
+@media(max-height:460px) and (orientation:landscape){#mat{width:min(72cqw,93cqh);left:40%;top:50%}#tray{left:80%;top:0;height:100%;flex-wrap:wrap;align-content:center;gap:5px}#trip #tray button{width:min(8cqw,26cqh)}}
+
