@@ -21,19 +21,18 @@ function tone(freq=550,delay=0){
 function speak(text,quiet=false){
  voice=text;$('speech').innerHTML=pic(0)+'<span>'+text+'</span>'
  let s=window.speechSynthesis,id=++serial
- if(!s)return
- s.cancel();if(quiet||silent)return
+ bunnyVoice.stop();s?.cancel();if(quiet||silent)return
  function read(k){
  if(serial!==id)return
- let vs=s.getVoices().filter(v=>/^vi/i.test(v.lang)),v=vs.find(x=>/Hoài My|HoaiMy/i.test(x.name))||vs[0]
+ let v=bunnyVoice.local()
  if(!v&&k<12)return setTimeout(()=>read(k+1),160)
  if(!v){$('sound').textContent='🔈?';return}
- let u=new SpeechSynthesisUtterance(text);u.voice=v;u.rate=.88;u.pitch=1.14;u.lang='vi-VN'
+ let u=new SpeechSynthesisUtterance(text);u.voice=v;u.rate=.95;u.pitch=1;u.lang='vi-VN'
  u.onerror=()=>{if(serial===id)$('sound').textContent='🔈?'}
  u.onstart=()=>{if(serial===id)$('sound').textContent='🔊'}
  s.speak(u)
  }
- read(0)
+ bunnyVoice.play(text,()=>{$('sound').textContent='🔊'},()=>{},()=>read(0))
 }
 window.speechSynthesis?.getVoices()
 $('speech').onclick=()=>speak(voice)
