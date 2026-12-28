@@ -85,7 +85,7 @@ function pic(id){let j=id%16;return '<b aria-hidden="true" class="pic '+(id>=32?
 $('rabbit').innerHTML=pic(0)
 function shuffle(items){let a=items.slice();for(let j=a.length-1;j;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 
-const praise=[yay,'Bé giỏi quá!','Đúng rồi, bé ơi!','Hoan hô bé nhé!','Ôi, bé tinh mắt quá!','Thỏ Bông vui quá!']
+const praise=["Ôi, bé giỏi quá!","Đúng rồi, bé ơi!","Hoan hô bé nhé!","Mình tìm thấy rồi!","Đúng rồi! Thỏ Bông vui quá!","Ôi, bé tinh mắt quá!","Bé giỏi quá!","Ôi, mình tìm thấy rồi!","Hoan hô bé nhé! Thỏ Bông vui quá!","Đúng rồi! Bé giỏi quá!","Thỏ Bông vui quá!"]
 const doneLine='Hết một vòng rồi! Bé muốn chơi nữa không?'
 const oldRounds=groups.map((ids,m)=>{
  const deck=oldDecks[m]
@@ -231,7 +231,7 @@ function say(s,preview=false){
  bunnyVoice.play(s,begin,()=>finishSpeech(),read,data)
 }
 synth?.getVoices()
-function tone(n){if(muted)return;ctx??=new AudioContext();let o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=n;o.connect(a);a.connect(ctx.destination);a.gain.value=.075;a.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.42);o.start();o.stop(ctx.currentTime+.45)}
+function tone(n,gain=.075){if(muted)return;ctx??=new AudioContext();let o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=n;o.connect(a);a.connect(ctx.destination);a.gain.value=gain;a.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.42);o.start();o.stop(ctx.currentTime+.45)}
 function volume(){$('sound').innerHTML=icon('M3 11H8L14 5V23L8 17H3Z'+(muted?'M19 11L25 17M25 11L19 17':'M19 10Q23 14 19 18M22 6Q30 14 22 22'))}
 volume();$('sound').onclick=()=>{muted=!muted;volume();say(phrase)}
 $('rabbit').onclick=$('bubble').onclick=()=>{tone(660);say(phrase)}
@@ -280,7 +280,7 @@ if(kind==='memory'){
 }else if(i!==target){say(label(i));$('tiles').children[order.indexOf(target)].animate([{translate:'0'},{translate:'0 -12px'},{translate:'0'}],{duration:600,iterations:2});return}
 mark();won=true;if($('help'))$('help').hidden=true;phrase=praise[state.cheer++%praise.length];save();say(phrase);$('title').textContent=phrase;$('hint').textContent='Thỏ cảm ơn bé!';$('next').textContent='Chơi tiếp →';$('next').style.background='#ffe276';b.style.background='#d8ffce'
 let r=b.getBoundingClientRect();for(let k=0;k<12;k++){let star=document.createElement('i');star.onanimationend=()=>star.remove();star.textContent='✦';star.style.cssText='top:'+r.y+'px;left:'+(r.x+r.width/2)+'px;color:'+colors[k%3]+';--x:'+(Math.random()*240-120)+'px;animation-delay:'+k*25+'ms';document.body.append(star);setTimeout(()=>star.remove(),1400)}
-setTimeout(()=>tone(880),170)})
+setTimeout(()=>tone(880,.018),95)})
 if(!quiet)say(phrase)}
 $('brand').onclick=()=>render();render(-1,true)
 const lines=$('lines'),msg=$('status'),rec=$('record')
